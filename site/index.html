@@ -310,4 +310,8 @@ let born=0;async function load(again){let n;try{n=await(await fetch('snap.json',
  LV=get('cr-lv3',{});D=S.fx[0];cur=Math.max(0,best());requestAnimationFrame(frame);$('go').hidden=false;sel(cur);if(!KEY)say('Live score ke liye',' <button id="kb" style="background:none;border:0;color:#e2c391;text-decoration:underline;min-height:0;padding:0;font-weight:700">free setup karo</button>'),$('kb').onclick=setup}
 load();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+/* naya version aaye to app khud badal jaye: chhupa hua ho ya koi popup khula na ho tab */
+const BUILD='eace220218';let nv='';async function fresher(){if(!navigator.onLine)return;try{const x=/const BUILD='([0-9a-f]+)'/.exec(await(await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text())?.[1];if(x&&x!==BUILD)nv=x}catch{}if(nv&&!dlg.open&&!busy&&get('mr-rl','')!==nv){put('mr-rl',nv);location.reload()}}
+setTimeout(fresher,4e3);setInterval(fresher,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
 </script></body></html>
