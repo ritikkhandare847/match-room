@@ -9,6 +9,21 @@ J = lambda f, d=None: json.load(open(f'{DT}/{f}')) if os.path.exists(f'{DT}/{f}'
 now = D.datetime.now(D.timezone.utc); dt = D.datetime.fromisoformat
 def web(u, t=30): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'MatchRoom/1.0 (personal use)'}), timeout=t).read()
 
+def cards(F, st):
+    """Score service match khatam hone ke thodi der baad scorecard hata deti hai, isliye chalte match ka scorecard yahan rakhte hain."""
+    C = {**J('cards.json', {}), **st.get('cards', {})}; g = lambda t: re.sub('[^a-z]+', '-', t.lower())
+    for f in F:
+        h = (now - dt(f['date'])).total_seconds() / 3600
+        if not 0 < h < (125 if f['fmt'] == 'TEST' else 12): continue
+        try:
+            m = json.loads(web('https://sportscore.com/api/widget/match/?' + urllib.parse.urlencode(dict(sport='cricket', slug=g(f['a']) + '-vs-' + g(f['b']), src='match-room')))).get('match') or {}
+            i = (m.get('scorecard') or {}).get('innings')
+            ok = {m.get('home'), m.get('away')} == {f['a'], f['b']} and 'women' not in m.get('competition', '').lower() and abs((dt(m['time']) - dt(f['date'])).total_seconds()) < 43200
+            print('scorecard', f['id'], ok, len(i or []))
+            if ok and i: C.pop(f['id'], None); C[f['id']] = i
+        except Exception as e: print('scorecard nahi mila', f['id'], repr(e))
+    C = dict(list(C.items())[-8:]); st['cards'] = C; return C
+
 def fixtures(F, key):
     """Key ho to India ke agle 30 din ke naye match khud jodta hai (din mein ek baar, kharcha kam)."""
     st = J('fixcheck.json', {}); 
@@ -95,6 +110,6 @@ def main():
     for d in R + [s['demo']['a']]:
         m = LM.get(d['fmt'])
         if m: v = m['v'].get(d['fx']['venue']) or m['v'].get(d['venue']['name']) or [0, 0]; d['lv'] = dict(c1=m['c1'], c2=m['c2'], base=m['base'], par=round((v[0] * v[1] + m['yr'] * 6) / (v[0] + 6), 1))
-    json.dump(dict(done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit=s['credit']), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(dict(cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit=s['credit']), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(st, open(f'{DT}/state.json', 'w')); print('ban gaya', len(R), 'match,', len(news), 'khabar,', sum(map(len, fl.values())), 'player par shak')
 if __name__ == '__main__': main()
