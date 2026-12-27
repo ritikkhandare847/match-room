@@ -1,21 +1,13 @@
 import json,urllib.request as u
-def raw(x):
-    try:
-        r=u.urlopen(u.Request(x,headers={'User-Agent':'MatchRoom/1.0','Origin':'https://ritikkhandare847.github.io'}),timeout=30);return r.status,r.headers,r.read()
-    except Exception as e: return getattr(e,'code',repr(e)),getattr(e,'headers',{}) or {},b''
-def g(x): return json.loads(raw(x)[2])
+g=lambda x:json.loads(u.urlopen(u.Request(x,headers={'User-Agent':'MatchRoom/1.0'}),timeout=30).read())
 B='https://site.api.espn.com/apis/site/v2/sports/cricket/'
-H=g('https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en')
-E=[(l['id'],e['id'],e['name'],e['date'],e['fullStatus']['type']['description'],e['fullStatus']['type']['state']) for l in H['sports'][0]['leagues'] for e in l['events']]
-for e in E: print('EV',e)
+s=g(B+'24286/scoreboard?event=1529240');e=s['events'][0];print('SB n',len(s['events']),list(e));c=e['competitions'][0];print('SB',{k:(v if len(json.dumps(v))<300 else list(v) if isinstance(v,dict) else len(v)) for k,v in c.items()});print('SBC',json.dumps(c['competitors'][1])[:1500])
 for l,e in(('24270','1528713'),('24286','1529240')):
-    m=g(B+f'{l}/summary?event={e}');c=m['header']['competitions'][0];print('STATUS',json.dumps(c['status'])[:600])
-    for t in c['competitors']: print('COMP',t['team']['displayName'],t.get('score'),t.get('winner'),json.dumps(t.get('linescores'))[:1100])
-    for k in('matchcards',): print(k,json.dumps(m[k])[:700])
-    print('NOTE',[n['text'] for n in m['notes'] if n['type'] in('toss','result','status')])
-    for p in(f'{l}/playbyplay?event={e}',f'{l}/playbyplay?event={e}&page=1',f'{l}/scoreboard?event={e}',f'{l}/scoreboard'):
-        s,h,b=raw(B+p);print('GET',p,s,len(b),h.get('access-control-allow-origin'),h.get('cache-control'))
-        if s==200:
-            j=json.loads(b);print('  keys',list(j));
-            q=j.get('commentary') or {};
-            if q: print('  ',{k:v for k,v in q.items() if k!='items'});I=q.get('items') or [];print('  n',len(I),json.dumps(I[0])[:1500] if I else '')
+    f=g(B+f'{l}/playbyplay?event={e}')['commentary'];p=f['pageCount'];q=g(B+f'{l}/playbyplay?event={e}&page={p}')['commentary']['items'];print('LAST',e,p,len(q))
+    for z in q[-2:]:
+        z={k:v for k,v in z.items() if k not in('preText','postText','text')};print('IT',json.dumps(z)[:3300])
+    for z in q[-14:]: print('B',z.get('period'),json.dumps(z.get('over'))[:330],z.get('scoreValue'),z['playType']['description'],z.get('shortText'),z.get('homeScore'),z.get('awayScore'),z.get('sequence'))
+m=g(B+'24270/summary?event=1528713')
+for r in m['rosters']:
+    for x in r['roster'][:11]:
+        print('RS',r['team']['displayName'],x['athlete']['displayName'],[(l['period'],{s['name']:s['displayValue'] for c in l['statistics']['categories'] for s in c['stats'] if s['name'] in('batted','runs','ballsFaced','outs','dismissal','overs','conceded','wickets','inningsBowled')}) for l in x['linescores']])
