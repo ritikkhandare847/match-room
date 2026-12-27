@@ -1,5 +1,17 @@
 [
  {
+  "id": "australia-new-zealand-test-2026-12-25",
+  "date": "2026-12-26T05:00:00+05:30",
+  "hours": 9,
+  "fmt": "TEST",
+  "a": "Australia",
+  "b": "New Zealand",
+  "venue": "Stadium abhi pata nahi, Australia",
+  "title": "Test",
+  "auto": 1,
+  "home": "Australia"
+ },
+ {
   "id": "sa-eng-2",
   "date": "2026-12-26T13:30:00+05:30",
   "hours": 9,
@@ -270,21 +282,29 @@
      "c": 1
     },
     {
-     "n": "Virat Kohli"
-    },
-    {
-     "n": "Rohit Sharma"
-    },
-    {
      "n": "Ishan Kishan",
-     "wk": 1,
-     "q": "24 Dec ko peeth ka spasm hua tha, fitness par nazar rakho."
+     "wk": 1
+    },
+    {
+     "n": "Gurnoor Brar"
+    },
+    {
+     "n": "Naman Dhir"
+    },
+    {
+     "n": "Harsh Dubey"
     },
     {
      "n": "Ruturaj Gaikwad"
     },
     {
-     "n": "Tilak Varma"
+     "n": "Anshul Kamboj"
+    },
+    {
+     "n": "Virat Kohli"
+    },
+    {
+     "n": "Prasidh Krishna"
     },
     {
      "n": "Kumar Kushagra",
@@ -294,13 +314,10 @@
      "n": "Axar Patel"
     },
     {
-     "n": "Naman Dhir"
-    },
-    {
      "n": "Nitish Kumar Reddy"
     },
     {
-     "n": "Prasidh Krishna"
+     "n": "Rohit Sharma"
     },
     {
      "n": "Arshdeep Singh"
@@ -309,7 +326,7 @@
      "n": "Mohammed Siraj"
     },
     {
-     "n": "Gurnoor Brar"
+     "n": "Tilak Varma"
     },
     {
      "n": "Kuldeep Yadav"
@@ -324,16 +341,16 @@
      "n": "Brian Bennett"
     },
     {
+     "n": "Ryan Burl"
+    },
+    {
      "n": "Ben Curran"
     },
     {
+     "n": "Brad Evans"
+    },
+    {
      "n": "Innocent Kaia"
-    },
-    {
-     "n": "Antum Naqvi"
-    },
-    {
-     "n": "Ryan Burl"
     },
     {
      "n": "Wessly Madhevere"
@@ -343,30 +360,54 @@
      "wk": 1
     },
     {
-     "n": "Brad Evans"
-    },
-    {
      "n": "Wellington Masakadza"
-    },
-    {
-     "n": "Blessing Muzarabani"
-    },
-    {
-     "n": "Newman Nyamhuri"
     },
     {
      "n": "Ernest Masuku"
     },
     {
-     "n": "Brendan Taylor",
-     "wk": 1
+     "n": "Blessing Muzarabani"
+    },
+    {
+     "n": "Antum Naqvi"
+    },
+    {
+     "n": "Newman Nyamhuri"
+    },
+    {
+     "n": "Brendan Taylor"
     },
     {
      "n": "Tafadzwa Tsiga",
      "wk": 1
     }
    ]
-  }
+  },
+  "wp": "Eden Gardens"
+ },
+ {
+  "id": "south-africa-england-test-2027-01-03",
+  "date": "2027-01-03T14:00:00+05:30",
+  "hours": 9,
+  "fmt": "TEST",
+  "a": "South Africa",
+  "b": "England",
+  "venue": "Stadium abhi pata nahi, South Africa",
+  "title": "Test",
+  "auto": 1,
+  "home": "South Africa"
+ },
+ {
+  "id": "australia-new-zealand-test-2027-01-03",
+  "date": "2027-01-04T05:00:00+05:30",
+  "hours": 9,
+  "fmt": "TEST",
+  "a": "Australia",
+  "b": "New Zealand",
+  "venue": "Stadium abhi pata nahi, Australia",
+  "title": "Test",
+  "auto": 1,
+  "home": "Australia"
  },
  {
   "id": "zim-odi-2",
@@ -386,21 +427,29 @@
      "c": 1
     },
     {
-     "n": "Virat Kohli"
-    },
-    {
-     "n": "Rohit Sharma"
-    },
-    {
      "n": "Ishan Kishan",
-     "wk": 1,
-     "q": "24 Dec ko peeth ka spasm hua tha, fitness par nazar rakho."
+     "wk": 1
+    },
+    {
+     "n": "Gurnoor Brar"
+    },
+    {
+     "n": "Naman Dhir"
+    },
+    {
+     "n": "Harsh Dubey"
     },
     {
      "n": "Ruturaj Gaikwad"
     },
     {
-     "n": "Tilak Varma"
+     "n": "Anshul Kamboj"
+    },
+    {
+     "n": "Virat Kohli"
+    },
+    {
+     "n": "Prasidh Krishna"
     },
     {
      "n": "Kumar Kushagra",
@@ -410,13 +459,10 @@
      "n": "Axar Patel"
     },
     {
-     "n": "Naman Dhir"
-    },
-    {
      "n": "Nitish Kumar Reddy"
     },
     {
-     "n": "Prasidh Krishna"
+     "n": "Rohit Sharma"
     },
     {
      "n": "Arshdeep Singh"
@@ -425,7 +471,7 @@
      "n": "Mohammed Siraj"
     },
     {
-     "n": "Gurnoor Brar"
+     "n": "Tilak Varma"
     },
     {
      "n": "Kuldeep Yadav"
@@ -440,16 +486,16 @@
      "n": "Brian Bennett"
     },
     {
+     "n": "Ryan Burl"
+    },
+    {
      "n": "Ben Curran"
     },
     {
+     "n": "Brad Evans"
+    },
+    {
      "n": "Innocent Kaia"
-    },
-    {
-     "n": "Antum Naqvi"
-    },
-    {
-     "n": "Ryan Burl"
     },
     {
      "n": "Wessly Madhevere"
@@ -459,30 +505,30 @@
      "wk": 1
     },
     {
-     "n": "Brad Evans"
-    },
-    {
      "n": "Wellington Masakadza"
-    },
-    {
-     "n": "Blessing Muzarabani"
-    },
-    {
-     "n": "Newman Nyamhuri"
     },
     {
      "n": "Ernest Masuku"
     },
     {
-     "n": "Brendan Taylor",
-     "wk": 1
+     "n": "Blessing Muzarabani"
+    },
+    {
+     "n": "Antum Naqvi"
+    },
+    {
+     "n": "Newman Nyamhuri"
+    },
+    {
+     "n": "Brendan Taylor"
     },
     {
      "n": "Tafadzwa Tsiga",
      "wk": 1
     }
    ]
-  }
+  },
+  "wp": "Rajiv Gandhi International Cricket Stadium"
  },
  {
   "id": "zim-odi-3",
@@ -502,21 +548,29 @@
      "c": 1
     },
     {
-     "n": "Virat Kohli"
-    },
-    {
-     "n": "Rohit Sharma"
-    },
-    {
      "n": "Ishan Kishan",
-     "wk": 1,
-     "q": "24 Dec ko peeth ka spasm hua tha, fitness par nazar rakho."
+     "wk": 1
+    },
+    {
+     "n": "Gurnoor Brar"
+    },
+    {
+     "n": "Naman Dhir"
+    },
+    {
+     "n": "Harsh Dubey"
     },
     {
      "n": "Ruturaj Gaikwad"
     },
     {
-     "n": "Tilak Varma"
+     "n": "Anshul Kamboj"
+    },
+    {
+     "n": "Virat Kohli"
+    },
+    {
+     "n": "Prasidh Krishna"
     },
     {
      "n": "Kumar Kushagra",
@@ -526,25 +580,22 @@
      "n": "Axar Patel"
     },
     {
-     "n": "Naman Dhir"
-    },
-    {
      "n": "Nitish Kumar Reddy"
     },
     {
-     "n": "Prasidh Krishna"
+     "n": "Rohit Sharma"
     },
     {
      "n": "Arshdeep Singh"
     },
     {
-     "n": "Anshul Kamboj"
+     "n": "Mohammed Siraj"
     },
     {
-     "n": "Gurnoor Brar"
+     "n": "Tilak Varma"
     },
     {
-     "n": "Harsh Dubey"
+     "n": "Kuldeep Yadav"
     }
    ],
    "Zimbabwe": [
@@ -556,16 +607,16 @@
      "n": "Brian Bennett"
     },
     {
+     "n": "Ryan Burl"
+    },
+    {
      "n": "Ben Curran"
     },
     {
+     "n": "Brad Evans"
+    },
+    {
      "n": "Innocent Kaia"
-    },
-    {
-     "n": "Antum Naqvi"
-    },
-    {
-     "n": "Ryan Burl"
     },
     {
      "n": "Wessly Madhevere"
@@ -575,26 +626,161 @@
      "wk": 1
     },
     {
-     "n": "Brad Evans"
-    },
-    {
      "n": "Wellington Masakadza"
-    },
-    {
-     "n": "Blessing Muzarabani"
-    },
-    {
-     "n": "Newman Nyamhuri"
     },
     {
      "n": "Ernest Masuku"
     },
     {
-     "n": "Brendan Taylor",
-     "wk": 1
+     "n": "Blessing Muzarabani"
+    },
+    {
+     "n": "Antum Naqvi"
+    },
+    {
+     "n": "Newman Nyamhuri"
+    },
+    {
+     "n": "Brendan Taylor"
     },
     {
      "n": "Tafadzwa Tsiga",
+     "wk": 1
+    }
+   ]
+  },
+  "wp": "Wankhede Stadium"
+ },
+ {
+  "id": "south-africa-england-odi-2027-01-10",
+  "date": "2027-01-10T13:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "South Africa",
+  "b": "England",
+  "venue": "Stadium abhi pata nahi, South Africa",
+  "title": "ODI",
+  "auto": 1,
+  "home": "South Africa"
+ },
+ {
+  "id": "south-africa-england-odi-2027-01-13",
+  "date": "2027-01-13T17:00:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "South Africa",
+  "b": "England",
+  "venue": "Stadium abhi pata nahi, South Africa",
+  "title": "ODI",
+  "auto": 1,
+  "home": "South Africa"
+ },
+ {
+  "id": "south-africa-england-odi-2027-01-15",
+  "date": "2027-01-15T13:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "South Africa",
+  "b": "England",
+  "venue": "Stadium abhi pata nahi, South Africa",
+  "title": "ODI",
+  "auto": 1,
+  "home": "South Africa"
+ },
+ {
+  "id": "new-zealand-sri-lanka-odi-2027-01-15",
+  "date": "2027-01-16T03:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "New Zealand",
+  "b": "Sri Lanka",
+  "venue": "McLean Park, Napier",
+  "title": "1st ODI",
+  "auto": 1,
+  "home": "New Zealand",
+  "tz": 13.0,
+  "lat": -39.4926,
+  "lon": 176.91232,
+  "wp": "McLean Park"
+ },
+ {
+  "id": "new-zealand-sri-lanka-odi-2027-01-18",
+  "date": "2027-01-19T03:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "New Zealand",
+  "b": "Sri Lanka",
+  "venue": "Basin Reserve, Wellington",
+  "title": "2nd ODI",
+  "auto": 1,
+  "home": "New Zealand",
+  "tz": 13.0,
+  "lat": -41.28664,
+  "lon": 174.77557,
+  "wp": "Basin Reserve"
+ },
+ {
+  "id": "pakistan-ireland-odi-2027-01-20",
+  "date": "2027-01-20T10:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "Pakistan",
+  "b": "Ireland",
+  "venue": "Gaddafi Stadium, Lahore",
+  "title": "1st ODI",
+  "auto": 1,
+  "home": "Pakistan",
+  "tz": 5.0,
+  "lat": 31.558,
+  "lon": 74.35071,
+  "wp": "Gaddafi Stadium",
+  "squad": {
+   "Ireland": [
+    {
+     "n": "Paul Stirling",
+     "c": 1
+    },
+    {
+     "n": "Mark Adair"
+    },
+    {
+     "n": "Cade Carmichael"
+    },
+    {
+     "n": "Curtis Campher"
+    },
+    {
+     "n": "Stephen Doheny"
+    },
+    {
+     "n": "George Dockrell"
+    },
+    {
+     "n": "Gavin Hoey"
+    },
+    {
+     "n": "Matt Hollard"
+    },
+    {
+     "n": "Matthew Humphreys"
+    },
+    {
+     "n": "Liam McCarthy"
+    },
+    {
+     "n": "Byron McDonough"
+    },
+    {
+     "n": "Jordan Neill"
+    },
+    {
+     "n": "Harry Tector"
+    },
+    {
+     "n": "Tim Tector"
+    },
+    {
+     "n": "Lorcan Tucker",
      "wk": 1
     }
    ]
@@ -611,7 +797,174 @@
   "lat": 21.0131,
   "lon": 79.0397,
   "title": "1st Test",
-  "squad": {}
+  "squad": {},
+  "wp": "Vidarbha Cricket Association Stadium"
+ },
+ {
+  "id": "new-zealand-sri-lanka-odi-2027-01-21",
+  "date": "2027-01-22T03:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "New Zealand",
+  "b": "Sri Lanka",
+  "venue": "University Oval, Dunedin",
+  "title": "3rd ODI",
+  "auto": 1,
+  "home": "New Zealand",
+  "tz": 13.0,
+  "lat": -45.87416,
+  "lon": 170.50362,
+  "wp": "University of Otago Oval"
+ },
+ {
+  "id": "pakistan-ireland-odi-2027-01-22",
+  "date": "2027-01-22T10:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "Pakistan",
+  "b": "Ireland",
+  "venue": "Gaddafi Stadium, Lahore",
+  "title": "2nd ODI",
+  "auto": 1,
+  "home": "Pakistan",
+  "tz": 5.0,
+  "lat": 31.558,
+  "lon": 74.35071,
+  "wp": "Gaddafi Stadium",
+  "squad": {
+   "Ireland": [
+    {
+     "n": "Paul Stirling",
+     "c": 1
+    },
+    {
+     "n": "Mark Adair"
+    },
+    {
+     "n": "Cade Carmichael"
+    },
+    {
+     "n": "Curtis Campher"
+    },
+    {
+     "n": "Stephen Doheny"
+    },
+    {
+     "n": "George Dockrell"
+    },
+    {
+     "n": "Gavin Hoey"
+    },
+    {
+     "n": "Matt Hollard"
+    },
+    {
+     "n": "Matthew Humphreys"
+    },
+    {
+     "n": "Liam McCarthy"
+    },
+    {
+     "n": "Byron McDonough"
+    },
+    {
+     "n": "Jordan Neill"
+    },
+    {
+     "n": "Harry Tector"
+    },
+    {
+     "n": "Tim Tector"
+    },
+    {
+     "n": "Lorcan Tucker",
+     "wk": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "pakistan-ireland-odi-2027-01-24",
+  "date": "2027-01-24T10:30:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "Pakistan",
+  "b": "Ireland",
+  "venue": "Gaddafi Stadium, Lahore",
+  "title": "3rd ODI",
+  "auto": 1,
+  "home": "Pakistan",
+  "tz": 5.0,
+  "lat": 31.558,
+  "lon": 74.35071,
+  "wp": "Gaddafi Stadium",
+  "squad": {
+   "Ireland": [
+    {
+     "n": "Paul Stirling",
+     "c": 1
+    },
+    {
+     "n": "Mark Adair"
+    },
+    {
+     "n": "Cade Carmichael"
+    },
+    {
+     "n": "Curtis Campher"
+    },
+    {
+     "n": "Stephen Doheny"
+    },
+    {
+     "n": "George Dockrell"
+    },
+    {
+     "n": "Gavin Hoey"
+    },
+    {
+     "n": "Matt Hollard"
+    },
+    {
+     "n": "Matthew Humphreys"
+    },
+    {
+     "n": "Liam McCarthy"
+    },
+    {
+     "n": "Byron McDonough"
+    },
+    {
+     "n": "Jordan Neill"
+    },
+    {
+     "n": "Harry Tector"
+    },
+    {
+     "n": "Tim Tector"
+    },
+    {
+     "n": "Lorcan Tucker",
+     "wk": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "new-zealand-sri-lanka-t20i-2027-01-26",
+  "date": "2027-01-26T10:30:00+05:30",
+  "hours": 4,
+  "fmt": "T20I",
+  "a": "New Zealand",
+  "b": "Sri Lanka",
+  "venue": "Hagley Oval, Christchurch",
+  "title": "1st T20I",
+  "auto": 1,
+  "home": "New Zealand",
+  "tz": 13.0,
+  "lat": -43.53333,
+  "lon": 172.63333,
+  "wp": "Hagley Oval"
  },
  {
   "id": "aus-test-2",
