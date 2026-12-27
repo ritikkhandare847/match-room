@@ -130,7 +130,8 @@
      "n": "Will Young"
     }
    ]
-  }
+  },
+  "city": "Melbourne"
  },
  {
   "id": "sa-eng-2",
@@ -241,7 +242,8 @@
     }
    ]
   },
-  "wp": "Centurion Park"
+  "wp": "Centurion Park",
+  "city": "Centurion"
  },
  {
   "id": "sl-t20i-3",
@@ -505,7 +507,8 @@
     }
    ]
   },
-  "wp": "Eden Gardens"
+  "wp": "Eden Gardens",
+  "city": "Kolkata"
  },
  {
   "id": "south-africa-england-test-2027-01-03",
@@ -626,7 +629,8 @@
      "n": "Asa Tribe"
     }
    ]
-  }
+  },
+  "city": "Cape Town"
  },
  {
   "id": "australia-new-zealand-test-2027-01-03",
@@ -759,7 +763,8 @@
      "n": "Will Young"
     }
    ]
-  }
+  },
+  "city": "Sydney"
  },
  {
   "id": "zim-odi-2",
@@ -880,7 +885,8 @@
     }
    ]
   },
-  "wp": "Rajiv Gandhi International Cricket Stadium"
+  "wp": "Rajiv Gandhi International Cricket Stadium",
+  "city": "Hyderabad"
  },
  {
   "id": "zim-odi-3",
@@ -1001,7 +1007,8 @@
     }
    ]
   },
-  "wp": "Wankhede Stadium"
+  "wp": "Wankhede Stadium",
+  "city": "Mumbai"
  },
  {
   "id": "south-africa-england-odi-2027-01-10",
@@ -1078,7 +1085,8 @@
   },
   "lat": -33.73378,
   "lon": 18.97523,
-  "tz": 2.0
+  "tz": 2.0,
+  "city": "Paarl"
  },
  {
   "id": "south-africa-england-odi-2027-01-13",
@@ -1155,7 +1163,8 @@
      "n": "Naavya Sharma"
     }
    ]
-  }
+  },
+  "city": "Bloemfontein"
  },
  {
   "id": "south-africa-england-odi-2027-01-15",
@@ -1232,7 +1241,8 @@
      "n": "Naavya Sharma"
     }
    ]
-  }
+  },
+  "city": "Bloemfontein"
  },
  {
   "id": "new-zealand-sri-lanka-odi-2027-01-15",
@@ -1248,7 +1258,8 @@
   "tz": 13.0,
   "lat": -39.4926,
   "lon": 176.91232,
-  "wp": "McLean Park"
+  "wp": "McLean Park",
+  "city": "Napier"
  },
  {
   "id": "new-zealand-sri-lanka-odi-2027-01-18",
@@ -1264,7 +1275,8 @@
   "tz": 13.0,
   "lat": -41.28664,
   "lon": 174.77557,
-  "wp": "Basin Reserve"
+  "wp": "Basin Reserve",
+  "city": "Wellington"
  },
  {
   "id": "pakistan-ireland-odi-2027-01-20",
@@ -1331,7 +1343,8 @@
      "wk": 1
     }
    ]
-  }
+  },
+  "city": "Lahore"
  },
  {
   "id": "aus-test-1",
@@ -1345,7 +1358,8 @@
   "lon": 79.0397,
   "title": "1st Test",
   "squad": {},
-  "wp": "Vidarbha Cricket Association Stadium"
+  "wp": "Vidarbha Cricket Association Stadium",
+  "city": "Nagpur"
  },
  {
   "id": "new-zealand-sri-lanka-odi-2027-01-21",
@@ -1361,7 +1375,8 @@
   "tz": 13.0,
   "lat": -45.87416,
   "lon": 170.50362,
-  "wp": "University of Otago Oval"
+  "wp": "University of Otago Oval",
+  "city": "Dunedin"
  },
  {
   "id": "pakistan-ireland-odi-2027-01-22",
@@ -1428,7 +1443,8 @@
      "wk": 1
     }
    ]
-  }
+  },
+  "city": "Lahore"
  },
  {
   "id": "pakistan-ireland-odi-2027-01-24",
@@ -1495,7 +1511,8 @@
      "wk": 1
     }
    ]
-  }
+  },
+  "city": "Lahore"
  },
  {
   "id": "new-zealand-sri-lanka-t20i-2027-01-26",
@@ -1511,7 +1528,8 @@
   "tz": 13.0,
   "lat": -43.53333,
   "lon": 172.63333,
-  "wp": "Hagley Oval"
+  "wp": "Hagley Oval",
+  "city": "Christchurch"
  },
  {
   "id": "aus-test-2",
