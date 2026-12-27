@@ -7,7 +7,7 @@ if not os.path.exists(f'{DT}/core.db'): open(f'{DT}/core.db', 'wb').write(lzma.o
 import engine as E, update, auto
 J = lambda f, d=None: json.load(open(f'{DT}/{f}')) if os.path.exists(f'{DT}/{f}') else d
 now = D.datetime.now(D.timezone.utc); dt = D.datetime.fromisoformat
-def web(u, t=30): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'MatchRoom/1.0 (personal use)'}), timeout=t).read()
+def web(u, t=30): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'MatchRoom/1.0 (personal cricket notes; https://github.com/ritikkhandare847/match-room)'}), timeout=t).read()
 
 def cards(F, st):
     """Score service match khatam hone ke thodi der baad scorecard hata deti hai, isliye chalte match ka scorecard yahan rakhte hain."""
@@ -91,10 +91,10 @@ def main():
         try: print('record', update.run()); st['data'] = time.time()
         except Exception as e: print('record update nahi hua:', repr(e))
     c = E.con(); n0 = len(F)
-    if time.time() - st.get('auto', 0) > 10000:
+    if time.time() - st.get('auto2', 0) > 10000:
         try:
             G = auto.fixtures(json.loads(json.dumps(F)), web, now, c)
-            if len(G) >= n0 - 2: F = G; st['auto'] = time.time(); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False)
+            if len(G) >= n0 - 2: F = G; st['auto2'] = time.time(); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False)
         except Exception as e: print('naye match nahi mile:', repr(e))
     live = [f for f in F if (dt(f['date']) - now).total_seconds() > (-5 * 86400 if f['fmt'] == 'TEST' else -43200)][:18]
     R = []; news = []

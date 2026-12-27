@@ -1,6 +1,6 @@
 """Naye match, stadium, squad aur stadium ki photo khud laata hai. Kisi key ki zaroorat nahi.
 Match aur time: SportScore. Stadium, squad, kaptaan, keeper: Wikipedia (CC BY-SA 4.0). Photo: Wikimedia Commons. Sirf Python standard library."""
-import base64, datetime as D, json, os, re, urllib.parse
+import base64, datetime as D, json, os, re, time, urllib.parse
 from zoneinfo import ZoneInfo
 import engine as E
 UTC = D.timezone.utc; IST = D.timezone(D.timedelta(hours=5.5)); dt = D.datetime.fromisoformat
@@ -33,7 +33,8 @@ def matches(web, now, days=32):
     return sorted(out, key=lambda x: x['when'])
 
 # ---------- Wikipedia
-def wiki(web, **p): return json.loads(web('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(format='json', formatversion=2, redirects=1, **p))))
+def wiki(web, **p):
+    time.sleep(1); return json.loads(web('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(format='json', formatversion=2, redirects=1, **p))))
 def clean(s):
     s = re.sub(r'<!--.*?-->|<ref[^>/]*/>|<ref.*?</ref>|<s>.*?</s>|<del>.*?</del>', '', s, flags=re.S)
     return re.sub(r'\{\{(?:efn|refn|sfn|dagger|double-dagger)[^{}]*\}\}', '', s, flags=re.I)
@@ -110,7 +111,7 @@ def venue_db(c, name, city, team):
 
 def series(web, a, b, when):
     """Us series ka Wikipedia page"""
-    r = wiki(web, action='query', list='search', srsearch=f'intitle:"cricket team in" "{a}" "{b}" {when.year} -women', srlimit=20, srprop='')['query']['search']
+    r = wiki(web, action='query', list='search', srsearch=f'intitle:"cricket team in" "{a}" "{b}" {when.year} -intitle:women', srlimit=20, srprop='')['query']['search']
     y = when.year; ok = (f'in {y}', f'in {y - 1}–{y % 100:02d}', f'in {y}–{(y + 1) % 100:02d}')
     for t in [x['title'] for x in r]:
         if "women" in t.lower() or ' A cricket' in t or not t.endswith(ok): continue
@@ -143,6 +144,7 @@ def fixtures(F, web, now, c):
             L = [z for z in parse_matches(x, w.date()) if z['fmt'] == m['fmt'] and abs((z['day'] - w.date()).days) <= 1]
             if L:
                 k = min(L, key=lambda z: near(D.datetime.combine(z['day'], D.time(8), UTC), w)); pg = x; ttl = t; mt = k; break
+        if o and o.get('auto') and mt and mt['venue'] and o['venue'].startswith('Stadium abhi'): F.remove(o); o = None
         if not o:
             home = m['a']; v = mt['venue'] if mt else []; city = v[-1] if len(v) > 1 else ''
             if mt and not re.search(r' in (?:the )?' + re.escape(home) + ' in ', ttl): home = m['b'] if re.search(r' in (?:the )?' + re.escape(m['b']) + ' in ', ttl) else ''
@@ -159,7 +161,6 @@ def fixtures(F, web, now, c):
                 if mt.get('page'): o['wp'] = mt['page']
             F.append(o); print('naya match:', o['id'], '|', o['title'], '|', vn, '| tz', o.get('tz'))
         elif now < w and near(dt(o['date']), w) >= 7200: print('time badla', o['id'], w); o['date'] = w.astimezone(IST).isoformat()
-        elif o.get('auto') and mt and mt['venue'] and o['venue'].startswith('Stadium abhi'): F.remove(o); print('stadium mil gaya, agli baar', o['id'])
         if mt and mt.get('page') and not o.get('wp'): o['wp'] = mt['page']
         # squad: match shuru hone se pehle tak taaza
         if pg and now < w or pg and not o.get('squad'):
@@ -191,7 +192,7 @@ def photos(F, st, web, site, have):
                     i = json.loads(web('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', formatversion=2, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=960, titles='File:' + p))))['query']['pages'][0]['imageinfo'][0]
                     x = i['extmetadata']; lic = x.get('LicenseShortName', {}).get('value', ''); by = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', x.get('Artist', {}).get('value', ''))).strip()[:60]
                     if re.match(r'CC|Public|PD', lic) and 'NC' not in lic and 'ND' not in lic and i['width'] >= 900 and 1.15 < i['width'] / i['height'] < 3:
-                        b = web(i['thumburl'])
+                        time.sleep(3); b = web(i['thumburl'])
                         if len(b) < 600000: S[k] = dict(b=base64.b64encode(b).decode(), f=p, c=f'{by or "Wikimedia"}, {lic}')
                 print('photo', v, S[k].get('f'), S[k].get('c'))
             except Exception as e: S.pop(k, None); print('photo nahi mili', v, repr(e))
