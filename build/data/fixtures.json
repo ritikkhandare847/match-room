@@ -1,0 +1,668 @@
+[
+ {
+  "id": "sa-eng-2",
+  "date": "2026-12-26T13:30:00+05:30",
+  "hours": 9,
+  "fmt": "TEST",
+  "a": "South Africa",
+  "b": "England",
+  "venue": "SuperSport Park, Centurion",
+  "lat": -25.86,
+  "lon": 28.1953,
+  "title": "2nd Test",
+  "squad": {
+   "South Africa": [
+    {
+     "n": "Marques Ackerman",
+     "xi": 9
+    },
+    {
+     "n": "Aiden Markram",
+     "xi": 9
+    },
+    {
+     "n": "David Bedingham",
+     "xi": 9
+    },
+    {
+     "n": "Temba Bavuma",
+     "c": 1,
+     "xi": 9
+    },
+    {
+     "n": "Tony de Zorzi",
+     "xi": 9
+    },
+    {
+     "n": "Ryan Rickelton",
+     "wk": 1,
+     "xi": 9
+    },
+    {
+     "n": "Wiaan Mulder",
+     "xi": 9
+    },
+    {
+     "n": "Marco Jansen",
+     "xi": 9
+    },
+    {
+     "n": "Kagiso Rabada",
+     "xi": 9
+    },
+    {
+     "n": "Anrich Nortje",
+     "xi": 9
+    },
+    {
+     "n": "Dane Paterson",
+     "xi": 9
+    }
+   ],
+   "England": [
+    {
+     "n": "Ben Duckett",
+     "xi": 9
+    },
+    {
+     "n": "Emilio Gay",
+     "xi": 9
+    },
+    {
+     "n": "Jamie Smith",
+     "xi": 9
+    },
+    {
+     "n": "Joe Root",
+     "c": 1,
+     "xi": 9
+    },
+    {
+     "n": "Harry Brook",
+     "xi": 9
+    },
+    {
+     "n": "Dan Lawrence",
+     "xi": 9
+    },
+    {
+     "n": "Jordan Cox",
+     "wk": 1,
+     "xi": 9
+    },
+    {
+     "n": "Gus Atkinson",
+     "xi": 9
+    },
+    {
+     "n": "Ollie Robinson",
+     "xi": 9
+    },
+    {
+     "n": "Jofra Archer",
+     "xi": 9
+    },
+    {
+     "n": "Sonny Baker",
+     "xi": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "sl-t20i-3",
+  "date": "2026-12-27T19:00:00+05:30",
+  "hours": 4,
+  "fmt": "T20I",
+  "a": "India",
+  "b": "Sri Lanka",
+  "venue": "Maharashtra Cricket Association Stadium, Pune",
+  "lat": 18.6745,
+  "lon": 73.7065,
+  "title": "3rd T20I",
+  "squad": {
+   "India": [
+    {
+     "n": "Shreyas Iyer",
+     "c": 1,
+     "xi": 9
+    },
+    {
+     "n": "Tilak Varma",
+     "xi": 9
+    },
+    {
+     "n": "Abhishek Sharma",
+     "xi": 9
+    },
+    {
+     "n": "Vaibhav Sooryavanshi",
+     "xi": 9
+    },
+    {
+     "n": "Naman Dhir",
+     "xi": 9
+    },
+    {
+     "n": "Prabhsimran Singh",
+     "wk": 1,
+     "xi": 0
+    },
+    {
+     "n": "Ishan Kishan",
+     "wk": 1,
+     "xi": 9
+    },
+    {
+     "n": "Axar Patel",
+     "xi": 9
+    },
+    {
+     "n": "Shivam Dube",
+     "xi": 9
+    },
+    {
+     "n": "Shahbaz Ahmed",
+     "xi": 0
+    },
+    {
+     "n": "Arshdeep Singh",
+     "xi": 0
+    },
+    {
+     "n": "Mohammed Siraj",
+     "xi": 9
+    },
+    {
+     "n": "Gurnoor Brar",
+     "xi": 9
+    },
+    {
+     "n": "Prince Yadav",
+     "xi": 0
+    },
+    {
+     "n": "Varun Chakravarthy",
+     "xi": 9
+    }
+   ],
+   "Sri Lanka": [
+    {
+     "n": "Kusal Mendis",
+     "wk": 1,
+     "c": 1,
+     "xi": 9
+    },
+    {
+     "n": "Pathum Nissanka",
+     "xi": 0
+    },
+    {
+     "n": "Lahiru Udara",
+     "xi": 9
+    },
+    {
+     "n": "Sineth Jayawardena",
+     "xi": 9
+    },
+    {
+     "n": "Kamindu Mendis",
+     "xi": 9
+    },
+    {
+     "n": "Chamindu Wickramasinghe",
+     "xi": 9
+    },
+    {
+     "n": "Dasun Shanaka",
+     "xi": 9
+    },
+    {
+     "n": "Janith Liyanage",
+     "xi": 9
+    },
+    {
+     "n": "Vijayakanth Viyaskanth",
+     "xi": 9
+    },
+    {
+     "n": "Tharindu Rathnayake",
+     "xi": 9
+    },
+    {
+     "n": "Maheesh Theekshana",
+     "xi": 0
+    },
+    {
+     "n": "Dushmantha Chameera",
+     "xi": 0
+    },
+    {
+     "n": "Binura Fernando",
+     "xi": 0
+    },
+    {
+     "n": "Nuwan Thushara",
+     "xi": 9
+    },
+    {
+     "n": "Eshan Malinga",
+     "xi": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "zim-odi-1",
+  "date": "2027-01-03T14:00:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "India",
+  "b": "Zimbabwe",
+  "venue": "Eden Gardens, Kolkata",
+  "lat": 22.5646,
+  "lon": 88.3433,
+  "title": "1st ODI",
+  "squad": {
+   "India": [
+    {
+     "n": "Shreyas Iyer",
+     "c": 1
+    },
+    {
+     "n": "Virat Kohli"
+    },
+    {
+     "n": "Rohit Sharma"
+    },
+    {
+     "n": "Ishan Kishan",
+     "wk": 1,
+     "q": "24 Dec ko peeth ka spasm hua tha, fitness par nazar rakho."
+    },
+    {
+     "n": "Ruturaj Gaikwad"
+    },
+    {
+     "n": "Tilak Varma"
+    },
+    {
+     "n": "Kumar Kushagra",
+     "wk": 1
+    },
+    {
+     "n": "Axar Patel"
+    },
+    {
+     "n": "Naman Dhir"
+    },
+    {
+     "n": "Nitish Kumar Reddy"
+    },
+    {
+     "n": "Prasidh Krishna"
+    },
+    {
+     "n": "Arshdeep Singh"
+    },
+    {
+     "n": "Mohammed Siraj"
+    },
+    {
+     "n": "Gurnoor Brar"
+    },
+    {
+     "n": "Kuldeep Yadav"
+    }
+   ],
+   "Zimbabwe": [
+    {
+     "n": "Sikandar Raza",
+     "c": 1
+    },
+    {
+     "n": "Brian Bennett"
+    },
+    {
+     "n": "Ben Curran"
+    },
+    {
+     "n": "Innocent Kaia"
+    },
+    {
+     "n": "Antum Naqvi"
+    },
+    {
+     "n": "Ryan Burl"
+    },
+    {
+     "n": "Wessly Madhevere"
+    },
+    {
+     "n": "Tadiwanashe Marumani",
+     "wk": 1
+    },
+    {
+     "n": "Brad Evans"
+    },
+    {
+     "n": "Wellington Masakadza"
+    },
+    {
+     "n": "Blessing Muzarabani"
+    },
+    {
+     "n": "Newman Nyamhuri"
+    },
+    {
+     "n": "Ernest Masuku"
+    },
+    {
+     "n": "Brendan Taylor",
+     "wk": 1
+    },
+    {
+     "n": "Tafadzwa Tsiga",
+     "wk": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "zim-odi-2",
+  "date": "2027-01-06T14:00:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "India",
+  "b": "Zimbabwe",
+  "venue": "Rajiv Gandhi International Stadium, Uppal",
+  "lat": 17.4065,
+  "lon": 78.5505,
+  "title": "2nd ODI",
+  "squad": {
+   "India": [
+    {
+     "n": "Shreyas Iyer",
+     "c": 1
+    },
+    {
+     "n": "Virat Kohli"
+    },
+    {
+     "n": "Rohit Sharma"
+    },
+    {
+     "n": "Ishan Kishan",
+     "wk": 1,
+     "q": "24 Dec ko peeth ka spasm hua tha, fitness par nazar rakho."
+    },
+    {
+     "n": "Ruturaj Gaikwad"
+    },
+    {
+     "n": "Tilak Varma"
+    },
+    {
+     "n": "Kumar Kushagra",
+     "wk": 1
+    },
+    {
+     "n": "Axar Patel"
+    },
+    {
+     "n": "Naman Dhir"
+    },
+    {
+     "n": "Nitish Kumar Reddy"
+    },
+    {
+     "n": "Prasidh Krishna"
+    },
+    {
+     "n": "Arshdeep Singh"
+    },
+    {
+     "n": "Mohammed Siraj"
+    },
+    {
+     "n": "Gurnoor Brar"
+    },
+    {
+     "n": "Kuldeep Yadav"
+    }
+   ],
+   "Zimbabwe": [
+    {
+     "n": "Sikandar Raza",
+     "c": 1
+    },
+    {
+     "n": "Brian Bennett"
+    },
+    {
+     "n": "Ben Curran"
+    },
+    {
+     "n": "Innocent Kaia"
+    },
+    {
+     "n": "Antum Naqvi"
+    },
+    {
+     "n": "Ryan Burl"
+    },
+    {
+     "n": "Wessly Madhevere"
+    },
+    {
+     "n": "Tadiwanashe Marumani",
+     "wk": 1
+    },
+    {
+     "n": "Brad Evans"
+    },
+    {
+     "n": "Wellington Masakadza"
+    },
+    {
+     "n": "Blessing Muzarabani"
+    },
+    {
+     "n": "Newman Nyamhuri"
+    },
+    {
+     "n": "Ernest Masuku"
+    },
+    {
+     "n": "Brendan Taylor",
+     "wk": 1
+    },
+    {
+     "n": "Tafadzwa Tsiga",
+     "wk": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "zim-odi-3",
+  "date": "2027-01-09T14:00:00+05:30",
+  "hours": 8,
+  "fmt": "ODI",
+  "a": "India",
+  "b": "Zimbabwe",
+  "venue": "Wankhede Stadium, Mumbai",
+  "lat": 18.9389,
+  "lon": 72.8258,
+  "title": "3rd ODI",
+  "squad": {
+   "India": [
+    {
+     "n": "Shreyas Iyer",
+     "c": 1
+    },
+    {
+     "n": "Virat Kohli"
+    },
+    {
+     "n": "Rohit Sharma"
+    },
+    {
+     "n": "Ishan Kishan",
+     "wk": 1,
+     "q": "24 Dec ko peeth ka spasm hua tha, fitness par nazar rakho."
+    },
+    {
+     "n": "Ruturaj Gaikwad"
+    },
+    {
+     "n": "Tilak Varma"
+    },
+    {
+     "n": "Kumar Kushagra",
+     "wk": 1
+    },
+    {
+     "n": "Axar Patel"
+    },
+    {
+     "n": "Naman Dhir"
+    },
+    {
+     "n": "Nitish Kumar Reddy"
+    },
+    {
+     "n": "Prasidh Krishna"
+    },
+    {
+     "n": "Arshdeep Singh"
+    },
+    {
+     "n": "Anshul Kamboj"
+    },
+    {
+     "n": "Gurnoor Brar"
+    },
+    {
+     "n": "Harsh Dubey"
+    }
+   ],
+   "Zimbabwe": [
+    {
+     "n": "Sikandar Raza",
+     "c": 1
+    },
+    {
+     "n": "Brian Bennett"
+    },
+    {
+     "n": "Ben Curran"
+    },
+    {
+     "n": "Innocent Kaia"
+    },
+    {
+     "n": "Antum Naqvi"
+    },
+    {
+     "n": "Ryan Burl"
+    },
+    {
+     "n": "Wessly Madhevere"
+    },
+    {
+     "n": "Tadiwanashe Marumani",
+     "wk": 1
+    },
+    {
+     "n": "Brad Evans"
+    },
+    {
+     "n": "Wellington Masakadza"
+    },
+    {
+     "n": "Blessing Muzarabani"
+    },
+    {
+     "n": "Newman Nyamhuri"
+    },
+    {
+     "n": "Ernest Masuku"
+    },
+    {
+     "n": "Brendan Taylor",
+     "wk": 1
+    },
+    {
+     "n": "Tafadzwa Tsiga",
+     "wk": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "aus-test-1",
+  "date": "2027-01-21T09:30:00+05:30",
+  "hours": 7,
+  "fmt": "TEST",
+  "a": "India",
+  "b": "Australia",
+  "venue": "Vidarbha Cricket Association Stadium, Jamtha, Nagpur",
+  "lat": 21.0131,
+  "lon": 79.0397,
+  "title": "1st Test",
+  "squad": {}
+ },
+ {
+  "id": "aus-test-2",
+  "date": "2027-01-29T09:30:00+05:30",
+  "hours": 7,
+  "fmt": "TEST",
+  "a": "India",
+  "b": "Australia",
+  "venue": "MA Chidambaram Stadium",
+  "lat": 13.0627,
+  "lon": 80.2792,
+  "title": "2nd Test",
+  "squad": {}
+ },
+ {
+  "id": "aus-test-3",
+  "date": "2027-02-11T09:00:00+05:30",
+  "hours": 7,
+  "fmt": "TEST",
+  "a": "India",
+  "b": "Australia",
+  "venue": "Barsapara Cricket Stadium, Guwahati",
+  "lat": 26.145,
+  "lon": 91.7362,
+  "title": "3rd Test",
+  "squad": {}
+ },
+ {
+  "id": "aus-test-4",
+  "date": "2027-02-19T09:30:00+05:30",
+  "hours": 7,
+  "fmt": "TEST",
+  "a": "India",
+  "b": "Australia",
+  "venue": "JSCA International Stadium Complex, Ranchi",
+  "lat": 23.3103,
+  "lon": 85.2749,
+  "title": "4th Test",
+  "squad": {}
+ },
+ {
+  "id": "aus-test-5",
+  "date": "2027-02-27T09:30:00+05:30",
+  "hours": 7,
+  "fmt": "TEST",
+  "a": "India",
+  "b": "Australia",
+  "venue": "Narendra Modi Stadium, Ahmedabad",
+  "lat": 23.0917,
+  "lon": 72.5975,
+  "title": "5th Test",
+  "squad": {}
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "Match Room",
+ "short_name": "Match Room",
+ "description": "Cricket match analysis",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0d2a1c",
+ "theme_color": "#0d2a1c",
+ "lang": "hi-Latn",
+ "icons": [
+  {
+   "src": "icon/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon/mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
