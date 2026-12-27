@@ -85,6 +85,59 @@ def scan(R, news):
         if o: fl[fx['id']] = o
     return fl, ns
 
+def nrm(s):
+    s = re.sub(r'\(.*?\)|[*†.]', '', s.lower()).replace('oo', 'u').replace('th', 't').replace('chakara', 'chakra')
+    return re.sub(r'\s+', ' ', re.sub(r'(.)\1', r'\1', s)).strip()
+def same(a, b):
+    a, b = nrm(a), nrm(b)
+    if a == b: return True
+    x, y = a.split(), b.split()
+    if not x or not y or x[-1] != y[-1]: return False
+    if len(x) < 2 or len(y) < 2: return True
+    f, g = x[0], y[0]
+    return (len(f) > 2 and f in y) or (len(g) > 2 and g in x) or (f[0] == g[0] and (len(f) < 3 or len(g) < 3 or f[:3] == g[:3]))
+
+def xis(F, st):
+    """Asli playing 11 (ESPN ka khula data, bina key). Toss ho chuka ho aur dono team ke poore 11 mile tabhi maante hain."""
+    X = st.setdefault('xi', {}); V = st.setdefault('ev', {}); H = None
+    for f in F:
+        h = (now - dt(f['date'])).total_seconds() / 3600; i = f['id']
+        if i in X or not -.8 < h < (120 if f['fmt'] == 'TEST' else 30): continue
+        try:
+            if i not in V:
+                H = H or json.loads(web('https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en'))
+                for l in H['sports'][0]['leagues']:
+                    for e in l.get('events') or []:
+                        n = {c.get('displayName') for c in e.get('competitors') or []}
+                        if str((e.get('class') or {}).get('internationalClassId')) in '123' and {f['a'], f['b']} <= n and abs((dt(e['date'].replace('Z', '+00:00')) - dt(f['date'])).total_seconds()) < 43200: V[i] = [l['id'], e['id']]
+                if i not in V: print('ESPN par match nahi mila', i); continue
+            m = json.loads(web(f'https://site.api.espn.com/apis/site/v2/sports/cricket/{V[i][0]}/summary?event={V[i][1]}'))
+            if not any(n.get('type') == 'toss' for n in m.get('notes') or []): print('toss abhi nahi', i); continue
+            o = {}
+            for r in m.get('rosters') or []:
+                L = [dict(n=x['athlete']['displayName'], c=int(bool(x.get('captain'))), wk=int((x.get('position') or {}).get('id') == 'WK'), r=((x['athlete'].get('position') or {}).get('name') or '')) for x in r.get('roster') or [] if x.get('starter')]
+                if len(L) == 11: o[r['team']['displayName']] = L
+            if not {f['a'], f['b']} <= set(o): print('poori 11 nahi', i, {k: len(v) for k, v in o.items()}); continue
+            X[i] = {t: o[t] for t in (f['a'], f['b'])}; print('ASLI 11', i, {t: [p['n'] for p in L] for t, L in X[i].items()})
+        except Exception as e: print('playing 11 nahi mili', i, repr(e))
+    ids = {f['id'] for f in F}
+    for d in (X, V):
+        for k in [k for k in d if k not in ids]: del d[k]
+    # jo 11 mein hai par squad mein nahi tha use jodo, taaki uska bhi analysis bane
+    for f in F:
+        for t, L in X.get(f['id'], {}).items():
+            sq = [dict(n=p) if isinstance(p, str) else p for p in (f.get('squad') or {}).get(t) or []]; hit = set()
+            for p in L:
+                k = next((q for q in sq if nrm(q['n']) == nrm(p['n']) and id(q) not in hit), None) or next((q for q in sq if same(q['n'], p['n']) and id(q) not in hit), None)
+                if not k: k = dict(n=p['n']); sq.append(k); print('squad mein joda', f['id'], t, p['n'])
+                hit.add(id(k)); k['xi'] = 9; p['n'] = k['n']
+                for z in ('c', 'wk'):
+                    if p[z]: k[z] = 1
+            for q in sq:
+                if id(q) not in hit: q['xi'] = 0; q.pop('c', None)
+            f.setdefault('squad', {})[t] = sq
+    return X
+
 def main():
     s = J('static.json'); st = J('state.json', {}); F = J('fixtures.json')
     if time.time() - st.get('data', 0) > 72000:
@@ -100,9 +153,13 @@ def main():
     R = []; news = []
     try: cr = auto.photos(live, st, web, os.path.join(H, '..', 'site'), ['Maharashtra', 'Eden Gardens', 'Rajiv Gandhi International Stadium', 'Wankhede', 'Vidarbha', 'Chidambaram', 'Barsapara', 'JSCA', 'Narendra', 'SuperSport'])
     except Exception as e: cr = {}; print('photo:', repr(e))
+    XI = xis(live, st)
     for f in live:
         try:
             r = E.analyze(c, f)
+            for t, L in XI.get(f['id'], {}).items():
+                k = [p['id'] for p in r['teams'][t]['pl'] if p['n'] in {q['n'] for q in L}]
+                if len(k) == 11: r['teams'][t]['fixed'] = k
             if all(len(r['teams'][t]['pl']) >= 11 for t in (f['a'], f['b'])): R.append(r)
             else: print('khiladi kam, chhoda', f['id'])
         except Exception as e: print('analysis nahi bana', f['id'], repr(e))
@@ -122,6 +179,6 @@ def main():
     for d in R + [s['demo']['a']]:
         m = LM.get(d['fmt'])
         if m: v = m['v'].get(d['fx']['venue']) or m['v'].get(d['venue']['name']) or [0, 0]; d['lv'] = dict(c1=m['c1'], c2=m['c2'], base=m['base'], par=round((v[0] * v[1] + m['yr'] * 6) / (v[0] + 6), 1))
-    json.dump(dict(cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit={**s['credit'], **cr}), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(dict(xi=XI, ev=st.get('ev', {}), cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit={**s['credit'], **cr}), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(st, open(f'{DT}/state.json', 'w')); print('ban gaya', len(R), 'match,', len(news), 'khabar,', sum(map(len, fl.values())), 'player par shak')
 if __name__ == '__main__': main()
