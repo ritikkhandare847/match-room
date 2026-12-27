@@ -91,10 +91,10 @@ def main():
         try: print('record', update.run()); st['data'] = time.time()
         except Exception as e: print('record update nahi hua:', repr(e))
     c = E.con(); n0 = len(F)
-    if time.time() - st.get('auto2', 0) > 10000:
+    if time.time() - st.get('auto3', 0) > 10000:
         try:
             G = auto.fixtures(json.loads(json.dumps(F)), web, now, c)
-            if len(G) >= n0 - 2: F = G; st['auto2'] = time.time(); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False)
+            if len(G) >= n0 - 2: F = G; st['auto3'] = time.time(); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False)
         except Exception as e: print('naye match nahi mile:', repr(e))
     live = [f for f in F if (dt(f['date']) - now).total_seconds() > (-5 * 86400 if f['fmt'] == 'TEST' else -43200)][:18]
     R = []; news = []

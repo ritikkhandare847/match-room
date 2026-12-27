@@ -111,9 +111,13 @@ def venue_db(c, name, city, team):
 
 def series(web, a, b, when):
     """Us series ka Wikipedia page"""
-    r = wiki(web, action='query', list='search', srsearch=f'intitle:"cricket team in" "{a}" "{b}" {when.year} -intitle:women', srlimit=20, srprop='')['query']['search']
     y = when.year; ok = (f'in {y}', f'in {y - 1}–{y % 100:02d}', f'in {y}–{(y + 1) % 100:02d}')
-    for t in [x['title'] for x in r]:
+    dm = lambda t: {'India': 'Indian', 'Australia': 'Australian', 'England': 'English', 'South Africa': 'South African', 'Pakistan': 'Pakistani', 'Sri Lanka': 'Sri Lankan', 'Bangladesh': 'Bangladeshi', 'West Indies': 'West Indian', 'Afghanistan': 'Afghan', 'Ireland': 'Irish', 'Zimbabwe': 'Zimbabwean'}.get(t, t)
+    q = [f"{dm(x)} cricket team in {'the ' if z == 'West Indies' else ''}{z} {o}" for x, z in ((b, a), (a, b)) for o in ok]
+    T = [p['title'] for p in wiki(web, action='query', titles='|'.join(q))['query']['pages'] if not p.get('missing')]
+    if not T: T = [x['title'] for x in wiki(web, action='query', list='search', srsearch=f'intitle:"cricket team in" "{a}" "{b}" {when.year} -intitle:women', srlimit=20, srprop='')['query']['search']]
+    print('series', a, b, T[:4])
+    for t in T:
         if "women" in t.lower() or ' A cricket' in t or not t.endswith(ok): continue
         w = clean(wiki(web, action='parse', prop='wikitext', page=t)['parse']['wikitext'])
         n = [text(x) for x in re.findall(r'\|\s*team[12]_name\s*=\s*([^\n]*)', w)]
