@@ -6,10 +6,131 @@
   "fmt": "TEST",
   "a": "Australia",
   "b": "New Zealand",
-  "venue": "Stadium abhi pata nahi, Australia",
-  "title": "Test",
+  "venue": "Melbourne Cricket Ground",
+  "title": "3rd Test",
   "auto": 1,
-  "home": "Australia"
+  "home": "Australia",
+  "tz": 11.0,
+  "lat": -37.8165,
+  "lon": 144.9476,
+  "wp": "Melbourne Cricket Ground",
+  "squad": {
+   "Australia": [
+    {
+     "n": "Pat Cummins",
+     "c": 1
+    },
+    {
+     "n": "Steve Smith"
+    },
+    {
+     "n": "Scott Boland"
+    },
+    {
+     "n": "Alex Carey",
+     "wk": 1
+    },
+    {
+     "n": "Jack Clayton"
+    },
+    {
+     "n": "Cameron Green"
+    },
+    {
+     "n": "Josh Hazlewood"
+    },
+    {
+     "n": "Travis Head"
+    },
+    {
+     "n": "Josh Inglis",
+     "wk": 1
+    },
+    {
+     "n": "Sam Konstas"
+    },
+    {
+     "n": "Todd Murphy"
+    },
+    {
+     "n": "Michael Neser"
+    },
+    {
+     "n": "Matt Renshaw"
+    },
+    {
+     "n": "Corey Rocchiccioli"
+    },
+    {
+     "n": "Mitchell Starc"
+    },
+    {
+     "n": "Mitchell Swepson"
+    },
+    {
+     "n": "Jake Weatherald"
+    },
+    {
+     "n": "Brendan Doggett"
+    }
+   ],
+   "New Zealand": [
+    {
+     "n": "Tom Latham",
+     "c": 1
+    },
+    {
+     "n": "Tom Blundell",
+     "wk": 1
+    },
+    {
+     "n": "Devon Conway",
+     "wk": 1
+    },
+    {
+     "n": "Jacob Duffy"
+    },
+    {
+     "n": "Matthew Fisher"
+    },
+    {
+     "n": "Dean Foxcroft"
+    },
+    {
+     "n": "Matt Henry"
+    },
+    {
+     "n": "Kyle Jamieson"
+    },
+    {
+     "n": "Daryl Mitchell"
+    },
+    {
+     "n": "Henry Nicholls"
+    },
+    {
+     "n": "Will O'Rourke"
+    },
+    {
+     "n": "Glenn Phillips"
+    },
+    {
+     "n": "Michael Rae"
+    },
+    {
+     "n": "Rachin Ravindra"
+    },
+    {
+     "n": "Mitchell Santner"
+    },
+    {
+     "n": "Nathan Smith"
+    },
+    {
+     "n": "Will Young"
+    }
+   ]
+  }
  },
  {
   "id": "sa-eng-2",
@@ -119,7 +240,8 @@
      "xi": 9
     }
    ]
-  }
+  },
+  "wp": "Centurion Park"
  },
  {
   "id": "sl-t20i-3",
@@ -392,10 +514,119 @@
   "fmt": "TEST",
   "a": "South Africa",
   "b": "England",
-  "venue": "Stadium abhi pata nahi, South Africa",
-  "title": "Test",
+  "venue": "Newlands, Cape Town",
+  "title": "3rd Test",
   "auto": 1,
-  "home": "South Africa"
+  "home": "South Africa",
+  "tz": 2.0,
+  "lat": -33.92584,
+  "lon": 18.42322,
+  "wp": "Newlands Cricket Ground",
+  "squad": {
+   "South Africa": [
+    {
+     "n": "Temba Bavuma",
+     "c": 1
+    },
+    {
+     "n": "Marques Ackerman"
+    },
+    {
+     "n": "David Bedingham"
+    },
+    {
+     "n": "Corbin Bosch"
+    },
+    {
+     "n": "Tony de Zorzi"
+    },
+    {
+     "n": "Zubayr Hamza"
+    },
+    {
+     "n": "Simon Harmer"
+    },
+    {
+     "n": "Dane Paterson"
+    },
+    {
+     "n": "Marco Jansen"
+    },
+    {
+     "n": "Keshav Maharaj"
+    },
+    {
+     "n": "Aiden Markram"
+    },
+    {
+     "n": "Wiaan Mulder"
+    },
+    {
+     "n": "Anrich Nortje"
+    },
+    {
+     "n": "Lhuan-dre Pretorius",
+     "wk": 1
+    },
+    {
+     "n": "Kagiso Rabada"
+    },
+    {
+     "n": "Ryan Rickelton",
+     "wk": 1
+    }
+   ],
+   "England": [
+    {
+     "n": "Joe Root",
+     "c": 1
+    },
+    {
+     "n": "Harry Brook"
+    },
+    {
+     "n": "Gus Atkinson"
+    },
+    {
+     "n": "Sonny Baker"
+    },
+    {
+     "n": "Jofra Archer"
+    },
+    {
+     "n": "Brydon Carse"
+    },
+    {
+     "n": "Sam Cook"
+    },
+    {
+     "n": "Jordan Cox",
+     "wk": 1
+    },
+    {
+     "n": "Ben Duckett"
+    },
+    {
+     "n": "Emilio Gay"
+    },
+    {
+     "n": "Dan Lawrence"
+    },
+    {
+     "n": "Liam Patterson-White"
+    },
+    {
+     "n": "Ollie Robinson"
+    },
+    {
+     "n": "Jamie Smith",
+     "wk": 1
+    },
+    {
+     "n": "Asa Tribe"
+    }
+   ]
+  }
  },
  {
   "id": "australia-new-zealand-test-2027-01-03",
@@ -404,10 +635,131 @@
   "fmt": "TEST",
   "a": "Australia",
   "b": "New Zealand",
-  "venue": "Stadium abhi pata nahi, Australia",
-  "title": "Test",
+  "venue": "Sydney Cricket Ground",
+  "title": "4th Test",
   "auto": 1,
-  "home": "Australia"
+  "home": "Australia",
+  "tz": 11.0,
+  "lat": -33.8471,
+  "lon": 151.0634,
+  "wp": "Sydney Cricket Ground",
+  "squad": {
+   "Australia": [
+    {
+     "n": "Pat Cummins",
+     "c": 1
+    },
+    {
+     "n": "Steve Smith"
+    },
+    {
+     "n": "Scott Boland"
+    },
+    {
+     "n": "Alex Carey",
+     "wk": 1
+    },
+    {
+     "n": "Jack Clayton"
+    },
+    {
+     "n": "Cameron Green"
+    },
+    {
+     "n": "Josh Hazlewood"
+    },
+    {
+     "n": "Travis Head"
+    },
+    {
+     "n": "Josh Inglis",
+     "wk": 1
+    },
+    {
+     "n": "Sam Konstas"
+    },
+    {
+     "n": "Todd Murphy"
+    },
+    {
+     "n": "Michael Neser"
+    },
+    {
+     "n": "Matt Renshaw"
+    },
+    {
+     "n": "Corey Rocchiccioli"
+    },
+    {
+     "n": "Mitchell Starc"
+    },
+    {
+     "n": "Mitchell Swepson"
+    },
+    {
+     "n": "Jake Weatherald"
+    },
+    {
+     "n": "Brendan Doggett"
+    }
+   ],
+   "New Zealand": [
+    {
+     "n": "Tom Latham",
+     "c": 1
+    },
+    {
+     "n": "Tom Blundell",
+     "wk": 1
+    },
+    {
+     "n": "Devon Conway",
+     "wk": 1
+    },
+    {
+     "n": "Jacob Duffy"
+    },
+    {
+     "n": "Matthew Fisher"
+    },
+    {
+     "n": "Dean Foxcroft"
+    },
+    {
+     "n": "Matt Henry"
+    },
+    {
+     "n": "Kyle Jamieson"
+    },
+    {
+     "n": "Daryl Mitchell"
+    },
+    {
+     "n": "Henry Nicholls"
+    },
+    {
+     "n": "Will O'Rourke"
+    },
+    {
+     "n": "Glenn Phillips"
+    },
+    {
+     "n": "Michael Rae"
+    },
+    {
+     "n": "Rachin Ravindra"
+    },
+    {
+     "n": "Mitchell Santner"
+    },
+    {
+     "n": "Nathan Smith"
+    },
+    {
+     "n": "Will Young"
+    }
+   ]
+  }
  },
  {
   "id": "zim-odi-2",
@@ -658,10 +1010,72 @@
   "fmt": "ODI",
   "a": "South Africa",
   "b": "England",
-  "venue": "Stadium abhi pata nahi, South Africa",
-  "title": "ODI",
+  "venue": "Boland Park, Paarl",
+  "title": "1st ODI",
   "auto": 1,
-  "home": "South Africa"
+  "home": "South Africa",
+  "wp": "Boland Park",
+  "squad": {
+   "England": [
+    {
+     "n": "Harry Brook",
+     "c": 1
+    },
+    {
+     "n": "Joe Root"
+    },
+    {
+     "n": "Gus Atkinson"
+    },
+    {
+     "n": "Sonny Baker"
+    },
+    {
+     "n": "Tom Banton",
+     "wk": 1
+    },
+    {
+     "n": "Brydon Carse"
+    },
+    {
+     "n": "James Coles"
+    },
+    {
+     "n": "Jordan Cox",
+     "wk": 1
+    },
+    {
+     "n": "Henry Crocombe"
+    },
+    {
+     "n": "Sam Curran"
+    },
+    {
+     "n": "Liam Dawson"
+    },
+    {
+     "n": "Ben Duckett"
+    },
+    {
+     "n": "Eddie Jack"
+    },
+    {
+     "n": "Dan Lawrence"
+    },
+    {
+     "n": "Jamie Overton"
+    },
+    {
+     "n": "Adil Rashid"
+    },
+    {
+     "n": "Jofra Archer"
+    },
+    {
+     "n": "Naavya Sharma"
+    }
+   ]
+  }
  },
  {
   "id": "south-africa-england-odi-2027-01-13",
@@ -670,10 +1084,75 @@
   "fmt": "ODI",
   "a": "South Africa",
   "b": "England",
-  "venue": "Stadium abhi pata nahi, South Africa",
-  "title": "ODI",
+  "venue": "Mangaung Oval, Bloemfontein",
+  "title": "2nd ODI",
   "auto": 1,
-  "home": "South Africa"
+  "home": "South Africa",
+  "tz": 2.0,
+  "lat": -29.12107,
+  "lon": 26.214,
+  "wp": "Mangaung Oval",
+  "squad": {
+   "England": [
+    {
+     "n": "Harry Brook",
+     "c": 1
+    },
+    {
+     "n": "Joe Root"
+    },
+    {
+     "n": "Gus Atkinson"
+    },
+    {
+     "n": "Sonny Baker"
+    },
+    {
+     "n": "Tom Banton",
+     "wk": 1
+    },
+    {
+     "n": "Brydon Carse"
+    },
+    {
+     "n": "James Coles"
+    },
+    {
+     "n": "Jordan Cox",
+     "wk": 1
+    },
+    {
+     "n": "Henry Crocombe"
+    },
+    {
+     "n": "Sam Curran"
+    },
+    {
+     "n": "Liam Dawson"
+    },
+    {
+     "n": "Ben Duckett"
+    },
+    {
+     "n": "Eddie Jack"
+    },
+    {
+     "n": "Dan Lawrence"
+    },
+    {
+     "n": "Jamie Overton"
+    },
+    {
+     "n": "Adil Rashid"
+    },
+    {
+     "n": "Jofra Archer"
+    },
+    {
+     "n": "Naavya Sharma"
+    }
+   ]
+  }
  },
  {
   "id": "south-africa-england-odi-2027-01-15",
@@ -682,10 +1161,75 @@
   "fmt": "ODI",
   "a": "South Africa",
   "b": "England",
-  "venue": "Stadium abhi pata nahi, South Africa",
-  "title": "ODI",
+  "venue": "Mangaung Oval, Bloemfontein",
+  "title": "3rd ODI",
   "auto": 1,
-  "home": "South Africa"
+  "home": "South Africa",
+  "tz": 2.0,
+  "lat": -29.12107,
+  "lon": 26.214,
+  "wp": "Mangaung Oval",
+  "squad": {
+   "England": [
+    {
+     "n": "Harry Brook",
+     "c": 1
+    },
+    {
+     "n": "Joe Root"
+    },
+    {
+     "n": "Gus Atkinson"
+    },
+    {
+     "n": "Sonny Baker"
+    },
+    {
+     "n": "Tom Banton",
+     "wk": 1
+    },
+    {
+     "n": "Brydon Carse"
+    },
+    {
+     "n": "James Coles"
+    },
+    {
+     "n": "Jordan Cox",
+     "wk": 1
+    },
+    {
+     "n": "Henry Crocombe"
+    },
+    {
+     "n": "Sam Curran"
+    },
+    {
+     "n": "Liam Dawson"
+    },
+    {
+     "n": "Ben Duckett"
+    },
+    {
+     "n": "Eddie Jack"
+    },
+    {
+     "n": "Dan Lawrence"
+    },
+    {
+     "n": "Jamie Overton"
+    },
+    {
+     "n": "Adil Rashid"
+    },
+    {
+     "n": "Jofra Archer"
+    },
+    {
+     "n": "Naavya Sharma"
+    }
+   ]
+  }
  },
  {
   "id": "new-zealand-sri-lanka-odi-2027-01-15",
