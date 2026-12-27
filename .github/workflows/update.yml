@@ -1,6 +1,6 @@
 name: update
 on:
-  schedule: [{cron: '7,37 * * * *'}]
+  schedule: [{cron: '7,22,37,52 * * * *'}]
   push: {branches: [main]}
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write}
@@ -19,6 +19,8 @@ jobs:
       - run: python3 build/build.py
         env: {CRICKET_API_KEY: '${{ secrets.CRICKET_API_KEY }}'}
       - run: node build/lock.js
+      - run: npm i --no-save --no-package-lock --prefix /tmp/pw playwright-core@1 >/dev/null 2>&1 || true
+      - run: NODE_PATH=/tmp/pw/node_modules timeout 240 node build/results.js || node -e "const f=require('fs'),s=JSON.parse(f.readFileSync('site/snap.json'));f.writeFileSync('site/ver.json',JSON.stringify({gen:s.gen}))"
       - uses: actions/cache/save@v4
         with: {path: "build/data/core.db\nbuild/data/state.json\nbuild/data/fixcheck.json", key: 'db-${{ github.run_id }}'}
       - uses: actions/upload-pages-artifact@v3
@@ -28,7 +30,7 @@ jobs:
       - name: fixtures save, aur 45 din mein ek nishaan taaki GitHub timer band na kare
         run: |
           [ $(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 )) -ge 45 ] && date -u +%F > build/data/alive.txt || true
-          git add build/data/fixtures.json build/data/locks.json build/data/alive.txt 2>/dev/null || git add build/data/fixtures.json build/data/locks.json
+          git add build/data/results.json build/data/fixtures.json build/data/locks.json build/data/alive.txt 2>/dev/null || git add build/data/results.json build/data/fixtures.json build/data/locks.json
           git diff --cached --quiet && exit 0
           git config user.name match-room; git config user.email bot@users.noreply.github.com
           git commit -m 'data' && git push || true

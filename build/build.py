@@ -138,6 +138,24 @@ def xis(F, st):
             f.setdefault('squad', {})[t] = sq
     return X
 
+def rain(F, st):
+    """Match ke ghanton ka mausam, sab phone ke liye ek hi. Barish ka asar match shuru hote hi jam jaata hai."""
+    W = st.setdefault('wet', {}); R = {}
+    for f in F:
+        s = dt(f['date']); T = f['fmt'] == 'TEST'
+        if f.get('lat') is None or s - now > D.timedelta(days=9.5) or now > s + D.timedelta(days=5 if T else .5): continue
+        try: ts = json.loads(web(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={f['lat']:.3f}&lon={f['lon']:.3f}"))['properties']['timeseries']
+        except Exception as e: print('mausam nahi mila', f['id'], repr(e)); continue
+        r = []
+        for x in ts:
+            t = dt(x['time'].replace('Z', '+00:00')); h = (t - s).total_seconds() / 3600; d = x['data']; q = d['instant']['details']; a, b = d.get('next_1_hours'), d.get('next_6_hours')
+            if not (-1 <= h < 120 and h % 24 <= f['hours'] and t > now - D.timedelta(hours=1) if T else -1 <= h <= f['hours']): continue
+            r.append([t.isoformat(), q['air_temperature'], q['relative_humidity'], q['cloud_area_fraction'], q['wind_speed'], (a['details'].get('precipitation_amount', 0) if a else (b or {}).get('details', {}).get('precipitation_amount', 0) / 6)])
+        if r: R[f['id']] = r[:24]
+        if now < s or f['id'] not in W: W[f['id']] = round(min(.25, sum(x[5] for x in r[:24]) / 40), 4)
+    for k in [k for k in W if k not in {f['id'] for f in F}]: del W[k]
+    return W, R
+
 def main():
     s = J('static.json'); st = J('state.json', {}); F = J('fixtures.json')
     if time.time() - st.get('data', 0) > 72000:
@@ -191,6 +209,7 @@ def main():
     for d in R + [s['demo']['a']]:
         m = LM.get(d['fmt'])
         if m: v = m['v'].get(d['fx']['venue']) or m['v'].get(d['venue']['name']) or [0, 0]; d['lv'] = dict(c1=m['c1'], c2=m['c2'], base=m['base'], par=round((v[0] * v[1] + m['yr'] * 6) / (v[0] + 6), 1))
-    json.dump(dict(xi=XI, ev=st.get('ev', {}), cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit={**s['credit'], **cr}), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    WET, ROWS = rain([d['fx'] for d in R], st)
+    json.dump(dict(wet=WET, rows=ROWS, results=J('results.json', {}).get('RES', {}), won=J('results.json', {}).get('WON', {}), xi=XI, ev=st.get('ev', {}), cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit={**s['credit'], **cr}), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(st, open(f'{DT}/state.json', 'w')); print('ban gaya', len(R), 'match,', len(news), 'khabar,', sum(map(len, fl.values())), 'player par shak')
 if __name__ == '__main__': main()
