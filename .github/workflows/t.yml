@@ -5,5 +5,5 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          for u in "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en" "https://site.api.espn.com/apis/site/v2/sports/cricket/24270/summary?event=1528713"; do curl -s -o /tmp/b -D - --compressed -H "Origin: https://ritikkhandare847.github.io" "$u" | grep -i "^HTTP\|access-control\|cache-control\|content-length" | sed 's/^/RES /'; done
+      - uses: actions/checkout@v4
+      - run: python3 probe.py; google-chrome --version
