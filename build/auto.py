@@ -166,6 +166,11 @@ def fixtures(F, web, now, c):
             F.append(o); print('naya match:', o['id'], '|', o['title'], '|', vn, '| tz', o.get('tz'))
         elif now < w and near(dt(o['date']), w) >= 7200: print('time badla', o['id'], w); o['date'] = w.astimezone(IST).isoformat()
         if mt and mt.get('page') and not o.get('wp'): o['wp'] = mt['page']
+        if o.get('auto') and 'tz' not in o and mt and len(mt['venue']) > 1:   # pichhli baar jagah nahi mili thi
+            try:
+                g = place(web, mt['venue'][-1], o.get('home', ''))
+                if g: o.setdefault('lat', g['latitude']); o.setdefault('lon', g['longitude']); o['tz'] = ZoneInfo(g['timezone']).utcoffset(w.replace(tzinfo=None)).total_seconds() / 3600; print('jagah mil gayi', o['id'], o['tz'])
+            except Exception as e: print('jagah nahi mili', o['id'], repr(e))
         # squad: match shuru hone se pehle tak taaza
         if pg and now < w or pg and not o.get('squad'):
             S = parse_squads(pg)
