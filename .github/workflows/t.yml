@@ -5,5 +5,9 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 probe.py
+      - run: |
+          mkdir o; cd o; B=https://site.api.espn.com/apis/site/v2/sports/cricket; curl -s --compressed "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en" > header.json
+          for x in 24270/1528713 24286/1529240 24198/1525672; do l=${x%/*}; e=${x#*/}; curl -s --compressed "$B/$l/summary?event=$e" > s$e.json; curl -s --compressed "$B/$l/scoreboard?event=$e" > b$e.json; n=$(curl -s --compressed "$B/$l/playbyplay?event=$e" | python3 -c "import json,sys;print(json.load(sys.stdin)['commentary']['pageCount'])"); for p in $(seq $n); do curl -s --compressed "$B/$l/playbyplay?event=$e&page=$p" > p$e-$p.json; done; curl -s -o /dev/null -w "gz $e %{size_download}\n" -H "accept-encoding: gzip" "$B/$l/playbyplay?event=$e&page=$n"; curl -s -o /dev/null -w "full $e %{size_download}\n" -H "accept-encoding: gzip" "$B/$l/playbyplay?event=$e&page=2"; curl -s -o /dev/null -w "sb $e %{size_download}\n" -H "accept-encoding: gzip" "$B/$l/scoreboard?event=$e"; done
+          curl -s --compressed "$B/24270/playbyplay?event=1528713&page=99" | head -c 300
+      - uses: actions/upload-artifact@v4
+        with: {name: o, path: o}
