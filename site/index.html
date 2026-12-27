@@ -251,7 +251,7 @@ function conv(m,sc,bb){const st=String(m.status||''),low=st.toLowerCase(),end=!!
  return j}
 const cap=s=>{s=String(s||'');return nm(s)||(s?s.replace(/\b\w/g,c=>c.toUpperCase()):null)};
 /* aaj ki bachi request ko bache match par baantna; 12 haath se Refresh ke liye alag */
-function gap(){const s=+new Date(D.fx.date),day=D.fmt==='TEST'?D.fx.hours*36e5:D.fx.hours*36e5+18e5,p=((Date.now()-s)%864e5+864e5)%864e5,rem=Math.max(6e5,D.fmt==='TEST'?day-p:s+day-Date.now());return Math.max(6e4,rem/Math.max(1,left()-12))}
+function gap(){const s=+new Date(D.fx.date),day=D.fmt==='TEST'?D.fx.hours*36e5:D.fx.hours*36e5+18e5,p=((Date.now()-s)%864e5+864e5)%864e5,rem=Math.max(6e5,D.fmt==='TEST'?day-p:s+day-Date.now());const w=rem/Math.max(1,left()-12);return Math.max(6e4,left()>30?Math.min(9e4,w):w)}
 async function fresh(man=true){if(busy||D.fx.id==='demo')return;if(!KEY)return man&&setup();if(man&&Date.now()-gone<8000)return say('Abhi abhi check kiya, 10 second ruko');const n=left();if(n<1||(!man&&n<=12))return say('Aaj ki free limit khatam. Agle din phir chalegi.');
  busy=true;gone=Date.now();$('go').disabled=true;$('go').textContent='Checking';const id=D.fx.id;try{const m0=await find();if(!m0)throw{k:'nomatch'};const m=m0.name&&m0.score?.length?{...m0}:{...m0,...await api('match_info',{id:m0.id})};let sc=null,bb=null;const q=quota(),old=LV[id]?.s,cur=(m.score||[]).at(-1),live=m.matchStarted&&!m.matchEnded;
   /* detail wali request mehngi hai: pehle kharcha naapo, phir utni hi baar */
