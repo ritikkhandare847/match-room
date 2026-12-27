@@ -261,7 +261,9 @@ async function card(f){if(rbusy||RES[f.fx.id]&&!RES[f.fx.id].part||f.fx.id==='de
 const due=()=>S.all.find(f=>f.fx.id!=='demo'&&!WON[f.fx.id]&&(!RES[f.fx.id]||RES[f.fx.id].part&&cards(f.fx.id))&&Date.now()-(TRY[f.fx.id]||0)>6e5&&(over(f)||LV[f.fx.id]?.status==='ended'||f.fmt==='TEST'&&Date.now()>+new Date(f.fx.date)+1.2*864e5));
 setInterval(()=>{if(document.hidden||!S||!auto||rbusy)return;const q=due();if(q)card(q)},6e4);
 /* ESPN: toss ke baad dono team ke 11 naam. Toss ka nishaan aur poore 11+11 mile tabhi maante hain */
-const EV=get('cr-ev',{}),XT={};let xb=false;const ej=async(u,w=20000)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),w);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+const EV=get('cr-ev',{}),XT={};let xb=false;const ej1=async(u,w=20000)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),w);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+/* ESPN ke do server hain: jo chal raha ho usi se, aur wo 2 second mein jawab na de ya fail ho to saath mein doosre se bhi */
+let eS=0;const ej=(u,w)=>{if(!u.includes('//site.api.espn.com'))return ej1(u,w);const h=n=>ej1(n?u.replace('//site.api.','//site.web.api.'):u,w).then(j=>{eS=n;return j}),a=eS;return new Promise((ok,no)=>{let left=2,on=0;const bad=e=>{--left?go():no(e)},go=()=>{if(!on){on=1;clearTimeout(t);h(1-a).then(ok,bad)}},t=setTimeout(go,2000);h(a).then(j=>{clearTimeout(t);ok(j)},bad)})};
 /* ---------- ESPN: bina key, har ball ka data, 1 se 10 second mein taaza. Pehla source yahi hai, SportScore backup ---------- */
 const EA='https://site.api.espn.com/apis/site/v2/sports/cricket/',EH={at:0,p:null},PB={},ET={};
 async function evOf(f){const id=f.fx.id;if(S.ev?.[id]||EV[id])return S.ev?.[id]||EV[id];if(Date.now()-EH.at>6e4){EH.at=Date.now();EH.p=ej('https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en').catch(()=>null)}

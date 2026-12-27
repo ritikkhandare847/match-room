@@ -17,7 +17,6 @@ jobs:
       - uses: actions/cache/restore@v4
         with: {path: "build/data/core.db\nbuild/data/state.json\nbuild/data/fixcheck.json", key: 'db-${{ github.run_id }}', restore-keys: db-}
       - run: python3 build/build.py
-        env: {CRICKET_API_KEY: '${{ secrets.CRICKET_API_KEY }}'}
       - run: node build/lock.js
       - run: npm i --no-save --no-package-lock --prefix /tmp/pw playwright-core@1 >/dev/null 2>&1 || true
       - run: NODE_PATH=/tmp/pw/node_modules timeout 240 node build/results.js || node -e "const f=require('fs'),s=JSON.parse(f.readFileSync('site/snap.json'));f.writeFileSync('site/ver.json',JSON.stringify({gen:s.gen}))"

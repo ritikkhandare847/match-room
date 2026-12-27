@@ -9,6 +9,11 @@ J = lambda f, d=None: json.load(open(f'{DT}/{f}')) if os.path.exists(f'{DT}/{f}'
 now = D.datetime.now(D.timezone.utc); dt = D.datetime.fromisoformat
 def web(u, t=30): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'MatchRoom/1.0 (personal cricket notes; https://github.com/ritikkhandare847/match-room)'}), timeout=t).read()
 
+def espn(p):
+    """ESPN ke do server: pehla na chale to doosra."""
+    try: return json.loads(web('https://site.api.espn.com/apis/' + p))
+    except Exception: return json.loads(web('https://site.web.api.espn.com/apis/' + p))
+
 def cards(F, st):
     """Score service match khatam hone ke thodi der baad scorecard hata deti hai, isliye chalte match ka scorecard yahan rakhte hain."""
     C = {**J('cards.json', {}), **st.get('cards', {})}; g = lambda t: re.sub('[^a-z]+', '-', t.lower())
@@ -23,32 +28,6 @@ def cards(F, st):
             if ok and i: C.pop(f['id'], None); C[f['id']] = i
         except Exception as e: print('scorecard nahi mila', f['id'], repr(e))
     C = dict(list(C.items())[-8:]); st['cards'] = C; return C
-
-def fixtures(F, key):
-    """Key ho to India ke agle 30 din ke naye match khud jodta hai (din mein ek baar, kharcha kam)."""
-    st = J('fixcheck.json', {}); 
-    if not key or time.time() - st.get('t', 0) < 72000: return F
-    api = lambda p, **a: json.loads(web('https://api.cricapi.com/v1/' + p + '?' + urllib.parse.urlencode(dict(apikey=key, **a))))
-    new = []
-    for o in range(0, 100, 25):
-        r = api('matches', offset=o); l = r.get('data') or []; new += l
-        if r.get('status') != 'success' or len(l) < 25: break
-    json.dump(dict(t=time.time()), open(f'{DT}/fixcheck.json', 'w')); C = {'odi': ('ODI', 8), 't20': ('T20I', 4), 't20i': ('T20I', 4), 'test': ('TEST', 7)}
-    G = {f['venue']: f for f in F}; c = E.con()
-    for m in new:
-        t = [x.strip() for x in m.get('teams') or []]; f = C.get(str(m.get('matchType')).lower())
-        if len(t) != 2 or 'India' not in t or not f or m.get('matchEnded') or not m.get('dateTimeGMT'): continue
-        b = [x for x in t if x != 'India'][0]; when = dt(m['dateTimeGMT'].rstrip('Z')).replace(tzinfo=D.timezone.utc)
-        if not c.execute("select 1 from m where fmt=? and (t1=? or t2=?) limit 1", (f[0], b, b)).fetchone() or not 0 < (when - now).days + 1 <= 30: continue
-        if any({x['a'], x['b']} == {'India', b} and abs((dt(x['date']) - when).total_seconds()) < 86400 for x in F): continue
-        v = m.get('venue') or ''; k = v.split(',')[0].strip(); r = c.execute('select venue from m where venue like ? order by date desc limit 1', (k + '%',)).fetchone(); v = r[0] if r else v
-        q = dict(id=re.sub(r'\W+', '-', f"{b}-{f[0]}-{when.date()}".lower()), date=when.astimezone(D.timezone(D.timedelta(hours=5.5))).isoformat(), hours=f[1], fmt=f[0], a='India', b=b, venue=v, title=(re.findall(r'(\d+\w\w (?:Test|ODI|T20I?))', m.get('name') or '') or [f[0]])[0])
-        try:
-            place = v.split(',')[-1].strip(); g = json.loads(web('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + urllib.parse.quote(place)))['results'][0]; q.update(lat=g['latitude'], lon=g['longitude'])
-        except Exception as e: print('jagah nahi mili', v, e)
-        if v in G and G[v].get('lat'): q.update(lat=G[v]['lat'], lon=G[v]['lon'])
-        F.append(q); print('naya match', q['id'])
-    F.sort(key=lambda f: dt(f['date'])); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False); return F
 
 OUTW = r"(?:ruled out|to miss|misses|will miss|set to miss|out of (?:the )?(?:series|match|test|odi|t20i|squad|tour)|withdrawn|sidelined|unavailable)"
 DOUBT = r"(?:injur|doubt|spasm|niggle|strain|fitness|unlikely|hamstring|concussion|scan|illness|rested|sore)"
@@ -105,13 +84,13 @@ def xis(F, st):
         if i in X or not -.8 < h < (120 if f['fmt'] == 'TEST' else 30): continue
         try:
             if i not in V:
-                H = H or json.loads(web('https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en'))
+                H = H or espn('personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en')
                 for l in H['sports'][0]['leagues']:
                     for e in l.get('events') or []:
                         n = {c.get('displayName') for c in e.get('competitors') or []}
                         if str((e.get('class') or {}).get('internationalClassId')) in '123' and {f['a'], f['b']} <= n and abs((dt(e['date'].replace('Z', '+00:00')) - dt(f['date'])).total_seconds()) < 43200: V[i] = [l['id'], e['id']]
                 if i not in V: print('ESPN par match nahi mila', i); continue
-            m = json.loads(web(f'https://site.api.espn.com/apis/site/v2/sports/cricket/{V[i][0]}/summary?event={V[i][1]}'))
+            m = espn(f'site/v2/sports/cricket/{V[i][0]}/summary?event={V[i][1]}')
             if not any(n.get('type') == 'toss' for n in m.get('notes') or []): print('toss abhi nahi', i); continue
             o = {}
             for r in m.get('rosters') or []:
@@ -183,6 +162,10 @@ def main():
             except Exception as e: print('jagah nahi mili', w, repr(e))
         g = geo.get(w)
         if g and (f.get('lat') is None or abs(g[0] - f['lat']) + abs(g[1] - f['lon']) < 1.5): f['lat'], f['lon'] = g
+    for h in ('site', 'site.web'):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'https://{h}.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&lang=en', headers={'Origin': 'https://ritikkhandare847.github.io', 'User-Agent': 'Mozilla/5.0'}), timeout=20) as r: print('LIVE SERVER', h, r.status, 'phone ko ijazat:', r.headers.get('Access-Control-Allow-Origin'), 'taaza:', r.headers.get('Cache-Control'))
+        except Exception as e: print('LIVE SERVER band', h, repr(e))
     XI = xis(live, st)
     for f in live:
         try:
