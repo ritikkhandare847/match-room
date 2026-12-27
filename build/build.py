@@ -153,6 +153,18 @@ def main():
     R = []; news = []
     try: cr = auto.photos(live, st, web, os.path.join(H, '..', 'site'), ['Maharashtra', 'Eden Gardens', 'Rajiv Gandhi International Stadium', 'Wankhede', 'Vidarbha', 'Chidambaram', 'Barsapara', 'JSCA', 'Narendra', 'SuperSport'])
     except Exception as e: cr = {}; print('photo:', repr(e))
+    # stadium ki sahi jagah: Wikipedia ke stadium page se, taaki mausam usi maidan ka ho
+    geo = st.setdefault('geo', {})
+    for f in live:
+        w = f.get('wp')
+        if not w: continue
+        if w not in geo:
+            try:
+                g = (auto.wiki(web, action='query', prop='coordinates', titles=w)['query']['pages'][0].get('coordinates') or [None])[0]
+                geo[w] = [g['lat'], g['lon']] if g else None; print('stadium ki jagah', w, geo[w])
+            except Exception as e: print('jagah nahi mili', w, repr(e))
+        g = geo.get(w)
+        if g and (f.get('lat') is None or abs(g[0] - f['lat']) + abs(g[1] - f['lon']) < 1.5): f['lat'], f['lon'] = g
     XI = xis(live, st)
     for f in live:
         try:

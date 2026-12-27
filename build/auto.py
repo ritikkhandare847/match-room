@@ -166,6 +166,7 @@ def fixtures(F, web, now, c):
             F.append(o); print('naya match:', o['id'], '|', o['title'], '|', vn, '| tz', o.get('tz'))
         elif now < w and near(dt(o['date']), w) >= 7200: print('time badla', o['id'], w); o['date'] = w.astimezone(IST).isoformat()
         if mt and mt.get('page') and not o.get('wp'): o['wp'] = mt['page']
+        if mt and len(mt['venue']) > 1: o.setdefault('city', mt['venue'][-1])
         if o.get('auto') and 'tz' not in o and mt and len(mt['venue']) > 1:   # pichhli baar jagah nahi mili thi
             try:
                 g = place(web, mt['venue'][-1], o.get('home', ''))
