@@ -176,7 +176,7 @@ def analyze(c, fx, until='9999-12-31'):
         ids[t] = [x['id'] for x in pls if x['id'] > 0]
         l5 = c.execute("select date,t1,t2,winner,result from m where fmt=? and (t1=? or t2=?) and date<? order by date desc limit 5", (fx['fmt'], t, t, until)).fetchall()
         out['teams'][t] = dict(elo=round(st['elo'][t]), pl=pls, squad=bool(sq), last=[[x[0], x[2] if x[1] == t else x[1], 'W' if x[3] == t else 'L' if x[4] == 'win' else '-'] for x in l5])
-    H = st['home'].get(venue); va_, vb = st['VR'][venue, A], st['VR'][venue, B]; h = st['HH'][A, B]
+    H = st['home'].get(venue) or fx.get('home'); va_, vb = st['VR'][venue, A], st['VR'][venue, B]; h = st['HH'][A, B]
     out['x'] = dict(elo=(st['elo'][A] - st['elo'][B]) / 400, home=(H == A) - (H == B), venue=(va_[0] + 2) / (va_[1] + 4) - (vb[0] + 2) / (vb[1] + 4), h2h=(h[0] + 3) / (h[1] + 6) - .5)
     hh = c.execute("select date,venue,winner,result from m where fmt=? and ((t1=? and t2=?) or (t1=? and t2=?)) and date<? order by date desc", (fx['fmt'], A, B, B, A, until)).fetchall()
     out['h2h'] = dict(n=len(hh), a=sum(x[2] == A for x in hh), b=sum(x[2] == B for x in hh), last=[[x[0], x[1], x[2] or '-'] for x in hh[:5]])

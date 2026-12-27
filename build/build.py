@@ -4,7 +4,7 @@ from email.utils import parsedate_to_datetime
 H = os.path.dirname(os.path.abspath(__file__)); DT = os.path.join(H, 'data'); OUT = os.path.join(H, '..', 'site', 'snap.json')
 sys.path.insert(0, H)
 if not os.path.exists(f'{DT}/core.db'): open(f'{DT}/core.db', 'wb').write(lzma.open(f'{DT}/core.db.xz').read())
-import engine as E, update
+import engine as E, update, auto
 J = lambda f, d=None: json.load(open(f'{DT}/{f}')) if os.path.exists(f'{DT}/{f}') else d
 now = D.datetime.now(D.timezone.utc); dt = D.datetime.fromisoformat
 def web(u, t=30): return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'MatchRoom/1.0 (personal use)'}), timeout=t).read()
@@ -90,10 +90,22 @@ def main():
     if time.time() - st.get('data', 0) > 72000:
         try: print('record', update.run()); st['data'] = time.time()
         except Exception as e: print('record update nahi hua:', repr(e))
-    try: F = fixtures(F, os.environ.get('CRICKET_API_KEY'))
-    except Exception as e: print('fixtures nahi mile:', type(e).__name__)
-    live = [f for f in F if (dt(f['date']) - now).total_seconds() > (-5 * 86400 if f['fmt'] == 'TEST' else -43200)][:12]
-    c = E.con(); R = [E.analyze(c, f) for f in live]; news = []
+    c = E.con(); n0 = len(F)
+    if time.time() - st.get('auto', 0) > 10000:
+        try:
+            G = auto.fixtures(json.loads(json.dumps(F)), web, now, c)
+            if len(G) >= n0 - 2: F = G; st['auto'] = time.time(); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False)
+        except Exception as e: print('naye match nahi mile:', repr(e))
+    live = [f for f in F if (dt(f['date']) - now).total_seconds() > (-5 * 86400 if f['fmt'] == 'TEST' else -43200)][:18]
+    R = []; news = []
+    try: cr = auto.photos(live, st, web, os.path.join(H, '..', 'site'), ['Maharashtra', 'Eden Gardens', 'Rajiv Gandhi International Stadium', 'Wankhede', 'Vidarbha', 'Chidambaram', 'Barsapara', 'JSCA', 'Narendra', 'SuperSport'])
+    except Exception as e: cr = {}; print('photo:', repr(e))
+    for f in live:
+        try:
+            r = E.analyze(c, f)
+            if all(len(r['teams'][t]['pl']) >= 11 for t in (f['a'], f['b'])): R.append(r)
+            else: print('khiladi kam, chhoda', f['id'])
+        except Exception as e: print('analysis nahi bana', f['id'], repr(e))
     soon = {t for f in live if (dt(f['date']) - now).days < 20 for t in (f['a'], f['b'])}
     for t in sorted(soon):
         try: news += [dict(h, q=t) for h in heads(f'{t} cricket (injury OR "ruled out" OR squad) when:6d') if (now - h['d']).days < 7]
@@ -110,6 +122,6 @@ def main():
     for d in R + [s['demo']['a']]:
         m = LM.get(d['fmt'])
         if m: v = m['v'].get(d['fx']['venue']) or m['v'].get(d['venue']['name']) or [0, 0]; d['lv'] = dict(c1=m['c1'], c2=m['c2'], base=m['base'], par=round((v[0] * v[1] + m['yr'] * 6) / (v[0] + 6), 1))
-    json.dump(dict(cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit=s['credit']), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(dict(cards=cards(F, st), done=J('done.json', []), gen=now.isoformat(), ballTo=c.execute('select max(date) from m').fetchone()[0], fx=R, news=ns[:40] + old, flags=fl, res=res, demo=s['demo'], credit={**s['credit'], **cr}), open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(st, open(f'{DT}/state.json', 'w')); print('ban gaya', len(R), 'match,', len(news), 'khabar,', sum(map(len, fl.values())), 'player par shak')
 if __name__ == '__main__': main()
