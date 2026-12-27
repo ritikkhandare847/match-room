@@ -96,7 +96,7 @@ def main():
             G = auto.fixtures(json.loads(json.dumps(F)), web, now, c)
             if len(G) >= n0 - 2: F = G; st['auto4'] = time.time(); json.dump(F, open(f'{DT}/fixtures.json', 'w'), indent=1, ensure_ascii=False)
         except Exception as e: print('naye match nahi mile:', repr(e))
-    live = [f for f in F if (dt(f['date']) - now).total_seconds() > (-5 * 86400 if f['fmt'] == 'TEST' else -43200)][:18]
+    live = [f for f in F if (dt(f['date']) - now).total_seconds() > (-9 * 86400 if f['fmt'] == 'TEST' else -5 * 86400)][:24]   # khatam match kuch din rehta hai taaki app der se khule tab bhi result mile
     R = []; news = []
     try: cr = auto.photos(live, st, web, os.path.join(H, '..', 'site'), ['Maharashtra', 'Eden Gardens', 'Rajiv Gandhi International Stadium', 'Wankhede', 'Vidarbha', 'Chidambaram', 'Barsapara', 'JSCA', 'Narendra', 'SuperSport'])
     except Exception as e: cr = {}; print('photo:', repr(e))
