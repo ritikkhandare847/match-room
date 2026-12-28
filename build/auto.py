@@ -188,25 +188,28 @@ def fixtures(F, web, now, c):
     return sorted(F, key=lambda f: dt(f['date']))
 
 # ---------- stadium ki photo
+# haath se chuni hui asli cricket photo (Wikipedia par wahan football ki photo lagi hai)
+PICK = {'Melbourne Cricket Ground': 'Boxing_Day_Test_2024_panorama_full.jpg'}
+pk = lambda v: 'v2-' + slug(v)[:40]
 def photos(F, st, web, site, have):
     """Sirf CC / public domain photo, banane wale ke naam ke saath. Ek baar laakar state mein rakhi jaati hai."""
     S = st.setdefault('photos', {}); cr = {}; n = 0
     for f in F:
-        v = f['venue']; k = 'v-' + slug(v)[:40]
+        v = f['venue']; k = pk(v)
         if not f.get('wp') or any(x in v for x in have): continue
-        if k not in S and n < 4:
+        if k not in S and n < 10:
             n += 1
             try:
-                p = wiki(web, action='query', prop='pageimages', piprop='name', titles=f['wp'])['query']['pages'][0].get('pageimage'); S[k] = {}
+                p = PICK.get(v) or wiki(web, action='query', prop='pageimages', piprop='name', titles=f['wp'])['query']['pages'][0].get('pageimage'); S[k] = {}
                 if p and re.search(r'\.jpe?g$', p, re.I):
-                    i = json.loads(web('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', formatversion=2, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=960, titles='File:' + p))))['query']['pages'][0]['imageinfo'][0]
+                    i = json.loads(web('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', formatversion=2, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=1920, titles='File:' + p))))['query']['pages'][0]['imageinfo'][0]
                     x = i['extmetadata']; lic = x.get('LicenseShortName', {}).get('value', ''); by = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', x.get('Artist', {}).get('value', ''))).strip()[:60]
                     if re.match(r'CC|Public|PD', lic) and 'NC' not in lic and 'ND' not in lic and i['width'] >= 900 and 1.15 < i['width'] / i['height'] < 3:
                         time.sleep(3); b = web(i['thumburl'])
-                        if len(b) < 600000: S[k] = dict(b=base64.b64encode(b).decode(), f=p, c=f'{by or "Wikimedia"}, {lic}')
+                        if len(b) < 1500000: S[k] = dict(b=base64.b64encode(b).decode(), f=p, c=f'{by or "Wikimedia"}, {lic}')
                 print('photo', v, S[k].get('f'), S[k].get('c'))
             except Exception as e: S.pop(k, None); print('photo nahi mili', v, repr(e))
         if S.get(k, {}).get('b'):
             open(os.path.join(site, 'img', k + '.jpg'), 'wb').write(base64.b64decode(S[k]['b'])); f['ph'] = [k, S[k]['f']]; cr[k] = S[k]['c']
-    for k in [k for k in S if k not in {'v-' + slug(f['venue'])[:40] for f in F}]: del S[k]
+    for k in [k for k in S if k not in {pk(f['venue']) for f in F}]: del S[k]
     return cr
