@@ -57,6 +57,23 @@ const Core = (() => {
     const wr = 10 - Math.min(10, s.wk) + 10 * (4 - inn), cl = (v, a, b) => Math.min(b, Math.max(a, v)), x = cl(M / Math.sqrt(wr + 1.5) / 12, -4, 4), sl = cl((Math.max(0, 2700 - s.balls) - wr * 58) / 600, -2, 2.5), ax = Math.abs(x), f = [x, x ** 3 / 10, sl, Math.min(sl, 0), ax, ax * sl, x * sl, wr / 40], e = tl.w.map((w, k) => tl.b[k] + w.reduce((a, c, i) => a + c * f[i], 0) + (k === 0 ? .5 : k === 2 ? -.5 : 0) * pre * wr / 40 * .7), m = Math.max(...e), q = e.map(v => Math.exp(v - m)), t = q[0] + q[1] + q[2];
     return { a: q[0] / t, draw: q[1] / t, b: q[2] / t };
   }
-  return { live2, liveTest, sig, logit, pickXI, topBat, topBowl, canBowl, win, outP, phase, live };
+  /* Top 5 ka live hisaab: ab tak jo kiya + aage jitna karne ki ummeed. Purane ODI, T20I aur Test (2018-2023) par seekha, 2024-2026 par jaancha.
+     c: start = is team ki (batting/bowling) kitni innings shuru hui, live = abhi chal rahi hai, balls, wk, fin = match khatam, per[id] = {v: ab tak ke run/wicket, app: aa chuka, out, b: phenki hui gend} */
+  const TL = { ODI: [60, 30, .2], T20I: [10, 28, .2], TEST: [1.8, 1.2, .7, .3, .3] };
+  function liveTop(f, pl, r, c) {
+    const P = TL[f], N = f === 'ODI' ? 300 : 120, bat = r === 'bat', ge = (l, n) => { let s = 0, t = Math.exp(-l); for (let i = 0; i < n; i++) { s += t; t *= l / (i + 1) } return Math.max(0, 1 - s) };
+    const nx = pl.filter(p => !c.per[p.id]?.app).sort((a, b) => b.bs - a.bs), L = Math.max(0, N - c.balls);
+    return pl.map(p => { const x = c.per[p.id] || { v: 0, b: 0 }, e = bat ? p.bs : p.ws; let a = 0;
+      if (!c.fin) {
+        if (f === 'TEST') { const q = e / 1.75, fut = Math.max(0, 2 - c.start) * q * (bat ? P[2] : P[4]); a = fut + (c.live ? bat ? x.out ? 0 : q * (x.app ? P[0] : P[1]) : q * P[3] * (10 - c.wk) / 10 : 0) }
+        else if (!c.start) a = e;
+        else if (c.live) {
+          if (bat) { if (x.app) a = x.out ? 0 : e * (1 - Math.exp(-L / P[0])) * 1.15; else { const n = nx.indexOf(p) + 1, l = L / P[1]; a = e * ge(l, n) * (1 - Math.exp(-L * Math.max(.1, 1 - n / (l + 1)) / P[0])) } }
+          else { const Q = N / 5, q = Math.min(Q, p.bowl ? p.bowl.b / Math.max(1, p.bowl.i) : 0) || 6, d = x.b || 0; a = e * P[2] * Math.max(0, Math.min(Q - d, L / 2, Math.max(q - d, d > 0 ? Q - d : 0))) / Math.max(12, q) }
+        }
+      }
+      return { p, x, add: a, e: x.v + a } }).sort((a, b) => b.e - a.e || (bat ? b.p.bs - a.p.bs : b.p.ws - a.p.ws));
+  }
+  return { live2, liveTop, liveTest, sig, logit, pickXI, topBat, topBowl, canBowl, win, outP, phase, live };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
