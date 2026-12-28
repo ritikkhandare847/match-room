@@ -6,22 +6,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
-          curl -s --compressed "https://site.api.espn.com/apis/site/v2/sports/cricket/24270/summary?event=1528713" > s.json
-          python3 - <<'P'
-          import json
-          m=json.load(open('s.json'));print('KEYS',list(m))
-          c=m['header']['competitions'][0]
-          for k in c['competitors']:
-              for l in k['linescores']: print('LS',k['team']['displayName'],json.dumps(l)[:1500])
-          n=0
-          for r in m['rosters']:
-              for x in r['roster']:
-                  for l in x.get('linescores') or []:
-                      s={v['name']:v.get('value') for q in l.get('statistics',{}).get('categories',[]) for v in q.get('stats',[])}
-                      o=(l.get('statistics',{}).get('batting') or {}).get('outDetails') or ((l.get('linescores') or [{}])[0].get('statistics',{}).get('batting') or {}).get('outDetails')
-                      if s.get('batted') and n<2: n+=1;print('BAT',x['athlete']['displayName'],s,'\nOUT',json.dumps(o)[:1200])
-                      if s.get('inningsBowled') and n<4: n+=1;print('BOWL',x['athlete']['displayName'],s)
-          for k in ('matchcards','boxscore','innings'):
-              if k in m: print('MM',k,json.dumps(m[k])[:3000])
-          P
+      - uses: actions/checkout@v4
+      - run: python3 hi.py
