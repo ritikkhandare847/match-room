@@ -1532,6 +1532,23 @@
   "city": "Christchurch"
  },
  {
+  "id": "new-zealand-sri-lanka-t20i-2027-01-29",
+  "date": "2027-01-29T08:30:00+05:30",
+  "hours": 4,
+  "fmt": "T20I",
+  "a": "New Zealand",
+  "b": "Sri Lanka",
+  "venue": "Saxton Oval, Nelson",
+  "title": "2nd T20I",
+  "auto": 1,
+  "home": "New Zealand",
+  "tz": 13.0,
+  "lat": -41.27078,
+  "lon": 173.28404,
+  "wp": "Saxton Oval",
+  "city": "Nelson"
+ },
+ {
   "id": "aus-test-2",
   "date": "2027-01-29T09:30:00+05:30",
   "hours": 7,
@@ -1542,7 +1559,9 @@
   "lat": 13.0627,
   "lon": 80.2792,
   "title": "2nd Test",
-  "squad": {}
+  "squad": {},
+  "wp": "M. A. Chidambaram Stadium",
+  "city": "Chennai"
  },
  {
   "id": "aus-test-3",
