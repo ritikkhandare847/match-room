@@ -190,7 +190,13 @@ def fixtures(F, web, now, c):
 # ---------- stadium ki photo
 # haath se chuni hui asli cricket photo (Wikipedia par wahan football ki photo lagi hai)
 PICK = {'Melbourne Cricket Ground': 'Boxing_Day_Test_2024_panorama_full.jpg'}
-pk = lambda v: 'v2-' + slug(v)[:40]
+pk = lambda v: 'v3-' + slug(v)[:40]
+def trim(b):
+    """Beech ka hissa (phone ke hisaab se), 1200 pixel uncha, halki file. Pillow na ho to jaisi hai waisi."""
+    try:
+        import io; from PIL import Image
+        m = Image.open(io.BytesIO(b)).convert('RGB'); w, h = m.size; W = min(w, int(h * 1.25)); m = m.crop(((w - W) // 2, 0, (w + W) // 2, h)); m.thumbnail((1500, 1200)); o = io.BytesIO(); m.save(o, 'JPEG', quality=82, optimize=True, progressive=True); return o.getvalue()
+    except Exception as e: print('photo kaati nahi', repr(e)); return b
 def photos(F, st, web, site, have):
     """Sirf CC / public domain photo, banane wale ke naam ke saath. Ek baar laakar state mein rakhi jaati hai."""
     S = st.setdefault('photos', {}); cr = {}; n = 0
@@ -202,10 +208,10 @@ def photos(F, st, web, site, have):
             try:
                 p = PICK.get(v) or wiki(web, action='query', prop='pageimages', piprop='name', titles=f['wp'])['query']['pages'][0].get('pageimage'); S[k] = {}
                 if p and re.search(r'\.jpe?g$', p, re.I):
-                    i = json.loads(web('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', formatversion=2, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=1920, titles='File:' + p))))['query']['pages'][0]['imageinfo'][0]
+                    i = json.loads(web('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', formatversion=2, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=3840 if p in PICK.values() else 1920, titles='File:' + p))))['query']['pages'][0]['imageinfo'][0]
                     x = i['extmetadata']; lic = x.get('LicenseShortName', {}).get('value', ''); by = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', x.get('Artist', {}).get('value', ''))).strip()[:60]
                     if re.match(r'CC|Public|PD', lic) and 'NC' not in lic and 'ND' not in lic and i['width'] >= 900 and 1.15 < i['width'] / i['height'] < 3:
-                        time.sleep(3); b = web(i['thumburl'])
+                        time.sleep(3); b = trim(web(i['thumburl']))
                         if len(b) < 1500000: S[k] = dict(b=base64.b64encode(b).decode(), f=p, c=f'{by or "Wikimedia"}, {lic}')
                 print('photo', v, S[k].get('f'), S[k].get('c'))
             except Exception as e: S.pop(k, None); print('photo nahi mili', v, repr(e))

@@ -16,6 +16,7 @@ jobs:
         with: {python-version: '3.12'}
       - uses: actions/cache/restore@v4
         with: {path: "build/data/core.db\nbuild/data/state.json\nbuild/data/fixcheck.json", key: 'db-${{ github.run_id }}', restore-keys: db-}
+      - run: pip install -q pillow || true
       - run: python3 build/build.py
       - run: node build/lock.js
       - run: npm i --no-save --no-package-lock --prefix /tmp/pw playwright-core@1 >/dev/null 2>&1 || true
