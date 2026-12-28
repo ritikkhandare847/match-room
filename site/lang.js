@@ -40,6 +40,35 @@ Finished||खत्म
 Live||लाइव
 Lunch||लंच
 Tea||चाय
+Drinks||पानी का ब्रेक
+Drinks Break||पानी का ब्रेक
+Dinner||डिनर
+Bad Light||रोशनी कम
+Bad light||रोशनी कम
+Rain||बारिश
+Rain delay||बारिश से रुका
+Wet Outfield||मैदान गीला
+Wet outfield||मैदान गीला
+Match delayed||मैच में देरी
+Match Delayed||मैच में देरी
+Start delayed||शुरू होने में देरी
+Start Delayed||शुरू होने में देरी
+Delayed||देरी
+Toss||टॉस
+Toss delayed||टॉस में देरी
+Toss Delayed||टॉस में देरी
+Innings Break||पारी का ब्रेक
+Strategic Timeout||टाइमआउट
+Super Over||सुपर ओवर
+Abandoned||रद्द
+Match abandoned||मैच रद्द
+Postponed||टल गया
+Concussion Sub||बदला खिलाड़ी
+In Progress||चालू है
+retired hurt||चोट से बाहर गए
+retired out||रिटायर आउट
+retired not out||रिटायर नाबाद
+absent hurt||चोट से नहीं खेले
 Innings break||पारी का ब्रेक
 Rain Delay||बारिश से रुका
 Khel ruka hai|Play stopped|खेल रुका है
@@ -468,6 +497,7 @@ lbw b *||एलबीडब्ल्यू बो. *
 st * b *||स्टंप * बो. *
 c & b *||कैच और बो. *
 run out (*)||रन आउट (*)
+hit wicket b *||हिट विकेट बो. *
 b *||बो. *
 `;
   const TEAM = { India: 'भारत', Australia: 'ऑस्ट्रेलिया', 'New Zealand': 'न्यूज़ीलैंड', 'South Africa': 'दक्षिण अफ्रीका', England: 'इंग्लैंड', 'Sri Lanka': 'श्रीलंका', Zimbabwe: 'ज़िम्बाब्वे', Pakistan: 'पाकिस्तान', Bangladesh: 'बांग्लादेश', Afghanistan: 'अफ़ग़ानिस्तान', Ireland: 'आयरलैंड', 'West Indies': 'वेस्टइंडीज़', IND: 'भारत', AUS: 'ऑस्ट्रे.', NZ: 'न्यूज़ी.', SA: 'द.अफ्रीका', ENG: 'इंग्लैंड', SL: 'श्रीलंका', ZIM: 'ज़िम्बा.', PAK: 'पाक', BAN: 'बांग्ला.', AFG: 'अफ़ग़ान', IRE: 'आयर.', WI: 'वेस्टइं.', Kenya: 'केन्या', 'United States of America': 'अमेरिका', Netherlands: 'नीदरलैंड', Scotland: 'स्कॉटलैंड', Nepal: 'नेपाल', Namibia: 'नामीबिया', Oman: 'ओमान', Canada: 'कनाडा', 'United Arab Emirates': 'यूएई', Italy: 'इटली', 'Hong Kong': 'हॉन्गकॉन्ग', 'Papua New Guinea': 'पापुआ न्यू गिनी', Uganda: 'युगांडा' };
