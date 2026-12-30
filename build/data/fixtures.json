@@ -1418,7 +1418,58 @@
   "lat": -39.4926,
   "lon": 176.91232,
   "wp": "McLean Park",
-  "city": "Napier"
+  "city": "Napier",
+  "squad": {
+   "Sri Lanka": [
+    {
+     "n": "Kusal Mendis",
+     "c": 1,
+     "wk": 1
+    },
+    {
+     "n": "Sonal Dinusha"
+    },
+    {
+     "n": "Asitha Fernando"
+    },
+    {
+     "n": "Avishka Fernando"
+    },
+    {
+     "n": "Janith Liyanage"
+    },
+    {
+     "n": "Dilshan Madushanka"
+    },
+    {
+     "n": "Eshan Malinga"
+    },
+    {
+     "n": "Kamindu Mendis"
+    },
+    {
+     "n": "Pathum Nissanka"
+    },
+    {
+     "n": "Pavan Rathnayake"
+    },
+    {
+     "n": "Tharindu Rathnayake"
+    },
+    {
+     "n": "Dasun Shanaka"
+    },
+    {
+     "n": "Mohamed Shiraz"
+    },
+    {
+     "n": "Vijayakanth Viyaskanth"
+    },
+    {
+     "n": "Dunith Wellalage"
+    }
+   ]
+  }
  },
  {
   "id": "new-zealand-sri-lanka-odi-2027-01-18",
@@ -1435,7 +1486,58 @@
   "lat": -41.28664,
   "lon": 174.77557,
   "wp": "Basin Reserve",
-  "city": "Wellington"
+  "city": "Wellington",
+  "squad": {
+   "Sri Lanka": [
+    {
+     "n": "Kusal Mendis",
+     "c": 1,
+     "wk": 1
+    },
+    {
+     "n": "Sonal Dinusha"
+    },
+    {
+     "n": "Asitha Fernando"
+    },
+    {
+     "n": "Avishka Fernando"
+    },
+    {
+     "n": "Janith Liyanage"
+    },
+    {
+     "n": "Dilshan Madushanka"
+    },
+    {
+     "n": "Eshan Malinga"
+    },
+    {
+     "n": "Kamindu Mendis"
+    },
+    {
+     "n": "Pathum Nissanka"
+    },
+    {
+     "n": "Pavan Rathnayake"
+    },
+    {
+     "n": "Tharindu Rathnayake"
+    },
+    {
+     "n": "Dasun Shanaka"
+    },
+    {
+     "n": "Mohamed Shiraz"
+    },
+    {
+     "n": "Vijayakanth Viyaskanth"
+    },
+    {
+     "n": "Dunith Wellalage"
+    }
+   ]
+  }
  },
  {
   "id": "pakistan-ireland-odi-2027-01-20",
@@ -1535,7 +1637,58 @@
   "lat": -45.87416,
   "lon": 170.50362,
   "wp": "University of Otago Oval",
-  "city": "Dunedin"
+  "city": "Dunedin",
+  "squad": {
+   "Sri Lanka": [
+    {
+     "n": "Kusal Mendis",
+     "c": 1,
+     "wk": 1
+    },
+    {
+     "n": "Sonal Dinusha"
+    },
+    {
+     "n": "Asitha Fernando"
+    },
+    {
+     "n": "Avishka Fernando"
+    },
+    {
+     "n": "Janith Liyanage"
+    },
+    {
+     "n": "Dilshan Madushanka"
+    },
+    {
+     "n": "Eshan Malinga"
+    },
+    {
+     "n": "Kamindu Mendis"
+    },
+    {
+     "n": "Pathum Nissanka"
+    },
+    {
+     "n": "Pavan Rathnayake"
+    },
+    {
+     "n": "Tharindu Rathnayake"
+    },
+    {
+     "n": "Dasun Shanaka"
+    },
+    {
+     "n": "Mohamed Shiraz"
+    },
+    {
+     "n": "Vijayakanth Viyaskanth"
+    },
+    {
+     "n": "Dunith Wellalage"
+    }
+   ]
+  }
  },
  {
   "id": "pakistan-ireland-odi-2027-01-22",
